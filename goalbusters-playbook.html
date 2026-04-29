@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Goal Busters FC — Positional Playbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0D1B2A;--navy2:#1A3A5C;--gold:#CB9A00;--gold2:#FAC775;--green:#2d7a3a;--white:#fff;
+--gkc:#0C447C;--gks:#85B7EB;--cbc:#083F19;--cbs:#5DCAA5;--cmc:#26215C;--cms:#AFA9EC;
+--wmc:#412402;--wms:#EF9F27;--stc:#501313;--sts:#F09595;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--navy);color:#fff;font-family:'Barlow',sans-serif;min-height:100vh;}
+.site-header{background:var(--navy);border-bottom:3px solid var(--gold);padding:0;position:sticky;top:0;z-index:100;}
+.header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px 16px;}
+.crest{width:44px;height:44px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.header-text h1{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:#fff;line-height:1;}
+.header-text p{font-size:10px;color:var(--gold2);letter-spacing:1px;margin-top:2px;}
+
+.tab-nav{background:var(--navy2);border-bottom:2px solid rgba(203,154,0,0.3);overflow-x:auto;scrollbar-width:none;}
+.tab-nav::-webkit-scrollbar{display:none;}
+.tab-inner{display:flex;padding:0 16px;max-width:1100px;margin:0 auto;min-width:max-content;}
+.tab-btn{background:none;border:none;color:rgba(255,255,255,0.5);font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;padding:11px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap;}
+.tab-btn:hover{color:#fff;}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);}
+.page{display:none;max-width:1100px;margin:0 auto;padding:20px 14px 48px;}
+.page.active{display:block;}
+.sec-head{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;color:var(--gold);margin-bottom:4px;}
+.sec-sub{font-size:12px;color:rgba(255,255,255,0.45);margin-bottom:20px;letter-spacing:.5px;}
+.card{background:var(--navy2);border:1px solid rgba(203,154,0,0.15);border-radius:10px;padding:18px;margin-bottom:14px;}
+.card-head{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;color:var(--gold);letter-spacing:1px;margin-bottom:10px;text-transform:uppercase;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+@media(max-width:640px){.two-col,.three-col{grid-template-columns:1fr;}}
+.rule-row{display:grid;grid-template-columns:160px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.05);align-items:start;}
+.rule-row:last-child{border-bottom:none;}
+.rule-lbl{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:var(--gold2);letter-spacing:.5px;}
+.rule-val{font-size:12px;color:rgba(255,255,255,0.82);line-height:1.55;}
+.pitch-wrap{border-radius:10px;overflow:hidden;background:var(--green);}
+.pitch-wrap svg{display:block;width:100%;}
+.pos-card{border-radius:8px;padding:13px;border-left:4px solid;margin-bottom:8px;}
+.stat-box{background:var(--navy2);border-radius:8px;text-align:center;padding:16px 10px;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--gold);line-height:1;}
+.stat-lbl{font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:1px;text-transform:uppercase;margin-top:3px;}
+/* DRILL NAV */
+.drill-nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.d-btn{background:var(--navy2);border:1px solid rgba(203,154,0,0.3);color:rgba(255,255,255,0.6);border-radius:6px;padding:5px 11px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.5px;cursor:pointer;transition:all .15s;}
+.d-btn:hover{border-color:var(--gold);color:#fff;}
+.d-btn.active{background:var(--gold);color:var(--navy);border-color:var(--gold);}
+.drill-panel{background:var(--navy2);border-radius:10px;overflow:hidden;}
+.drill-top{display:grid;grid-template-columns:1fr 1fr;}
+@media(max-width:640px){.drill-top{grid-template-columns:1fr;}}
+.drill-pitch{background:var(--green);}
+.drill-pitch svg{width:100%;display:block;}
+.drill-info{padding:18px;}
+.drill-name{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--gold);margin-bottom:10px;}
+.step-row{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.step-row:last-child{border-bottom:none;}
+.step-num{min-width:20px;height:20px;background:var(--navy);border:1px solid var(--gold2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--gold2);flex-shrink:0;margin-top:1px;}
+.step-txt{font-size:11px;color:rgba(255,255,255,0.82);line-height:1.5;}
+.drill-meta-bar{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,0.07);}
+.meta-item{padding:10px 14px;text-align:center;border-right:1px solid rgba(255,255,255,0.07);}
+.meta-item:last-child{border-right:none;}
+.meta-lbl{font-size:9px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;}
+.meta-v{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:#fff;}
+.drill-rule-bar{background:var(--navy);padding:10px 18px;font-size:11px;font-style:italic;color:var(--gold2);border-top:1px solid rgba(203,154,0,0.2);}
+.pager{display:flex;justify-content:space-between;align-items:center;padding:10px 0;}
+.pager-btn{background:var(--navy2);border:1px solid rgba(203,154,0,0.3);color:#fff;padding:7px 18px;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s;}
+.pager-btn:hover{background:var(--gold);color:var(--navy);border-color:var(--gold);}
+.pager-count{font-size:11px;color:rgba(255,255,255,0.35);}
+/* CALENDAR */
+.cal-phase-bar{padding:9px 14px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.5px;border-left:4px solid;}
+.cal-table{width:100%;border-collapse:collapse;margin-bottom:18px;}
+.cal-table th{background:rgba(0,0,0,0.35);padding:7px 10px;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.5px;color:rgba(255,255,255,0.4);text-align:left;}
+.cal-table td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,0.04);font-size:11px;color:rgba(255,255,255,0.82);vertical-align:top;}
+.cal-table tr:last-child td{border-bottom:none;}
+.wk-num{font-family:'Bebas Neue',sans-serif;font-size:20px;text-align:center;width:36px;}
+.tourn-row td{background:rgba(203,154,0,0.1);color:var(--gold);}
+/* SESSION MAP */
+.sm-table{width:100%;border-collapse:collapse;}
+.sm-table th{background:rgba(0,0,0,0.35);padding:7px 10px;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.5px;color:rgba(255,255,255,0.4);text-align:left;}
+.sm-table td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,0.04);font-size:11px;color:rgba(255,255,255,0.82);vertical-align:top;}
+.sm-phase-row td{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.5px;}
+.d-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;margin-bottom:2px;white-space:nowrap;}
+.int-badge{display:inline-block;padding:1px 7px;border-radius:8px;font-size:9px;font-weight:700;}
+/* ZONE MAP */
+.zone-wrap{display:grid;grid-template-columns:1fr 280px;gap:18px;align-items:start;}
+@media(max-width:700px){.zone-wrap{grid-template-columns:1fr;}}
+.zone-card{border-radius:7px;overflow:hidden;border:2px solid transparent;margin-bottom:7px;cursor:pointer;transition:all .15s;}
+.zone-card:hover{transform:translateX(3px);}
+.zone-card.active{border-color:var(--gold);}
+.zone-head{display:flex;align-items:center;gap:8px;padding:10px 12px;}
+.zone-dot{width:11px;height:11px;border-radius:3px;flex-shrink:0;}
+.zone-name{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.5px;}
+.zone-abbr{font-family:'Bebas Neue',sans-serif;font-size:16px;margin-left:auto;}
+.zone-body{padding:8px 12px 10px;border-top:1px solid rgba(255,255,255,0.07);font-size:11px;color:rgba(255,255,255,0.68);line-height:1.55;}
+.zone-limit{font-size:10px;color:rgba(255,255,255,0.32);font-style:italic;margin-top:4px;}
+/* MATCH ANALYSIS */
+.ma-finding{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid rgba(255,255,255,0.05);}
+@media(max-width:640px){.ma-finding{grid-template-columns:1fr;}}
+.ma-finding:last-child{border-bottom:none;}
+.ma-left{padding:13px 15px;border-right:1px solid rgba(255,255,255,0.05);}
+.ma-right{padding:13px 15px;}
+.ma-title{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.5px;margin-bottom:6px;}
+.ma-text{font-size:11px;color:rgba(255,255,255,0.7);line-height:1.6;}
+.drill-fix-tag{display:inline-flex;align-items:center;padding:3px 8px;border-radius:10px;font-size:10px;font-weight:700;margin-bottom:3px;}
+/* SCOUT */
+.scout-weakness{background:var(--navy2);border-radius:10px;overflow:hidden;margin-bottom:14px;}
+.scout-head{display:grid;grid-template-columns:44px 1fr;align-items:center;}
+.scout-num{font-family:'Bebas Neue',sans-serif;font-size:28px;text-align:center;padding:10px 6px;background:rgba(0,0,0,0.25);}
+.scout-title{padding:10px 14px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.5px;}
+.scout-body{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,0.05);}
+@media(max-width:640px){.scout-body{grid-template-columns:1fr;}}
+.scout-what{padding:12px 14px;border-right:1px solid rgba(255,255,255,0.05);font-size:11px;color:rgba(255,255,255,0.7);line-height:1.6;}
+.scout-exploit{padding:12px 14px;}
+.scout-exploit-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.5px;margin-bottom:7px;text-transform:uppercase;}
+.exploit-item{display:flex;gap:7px;margin-bottom:5px;font-size:11px;color:rgba(255,255,255,0.68);line-height:1.4;}
+.exploit-dot{width:16px;height:16px;border-radius:50%;background:rgba(203,154,0,0.2);border:1px solid rgba(203,154,0,0.4);display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:var(--gold);flex-shrink:0;margin-top:1px;}
+/* COMPARE */
+.cmp-table{width:100%;border-collapse:collapse;}
+.cmp-table th{padding:9px 12px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.5px;text-align:left;border-bottom:2px solid rgba(255,255,255,0.08);}
+.cmp-table td{padding:8px 12px;font-size:11px;border-bottom:1px solid rgba(255,255,255,0.04);}
+/* FOOTER */
+.site-footer{background:rgba(0,0,0,0.35);border-top:1px solid rgba(203,154,0,0.2);padding:16px;text-align:center;margin-top:32px;}
+.site-footer p{font-size:10px;color:rgba(255,255,255,0.25);letter-spacing:.5px;}
+.site-footer strong{color:var(--gold2);}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="crest">
+      <svg viewBox="0 0 28 28" fill="none" width="22" height="22">
+        <polygon points="14,2 26,8 26,20 14,26 2,20 2,8" fill="#0D1B2A" stroke="#0D1B2A"/>
+        <circle cx="14" cy="14" r="6" fill="none" stroke="#0D1B2A" stroke-width="1.5"/>
+        <line x1="14" y1="8" x2="14" y2="20" stroke="#0D1B2A" stroke-width="1.2"/>
+        <line x1="8" y1="14" x2="20" y2="14" stroke="#0D1B2A" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>GOAL BUSTERS FC</h1>
+      <p>POSITIONAL PLAYBOOK &nbsp;·&nbsp; POSITIONAL TIKI-TAKA &nbsp;·&nbsp; 35+ DIVISION</p>
+    </div>
+    
+  </div>
+</header>
+
+<nav class="tab-nav">
+  <div class="tab-inner" id="tab-inner">
+    <button class="tab-btn active" onclick="showTab('philosophy',this)">Philosophy</button>
+    <button class="tab-btn" onclick="showTab('formation',this)">Formation</button>
+    <button class="tab-btn" onclick="showTab('rules',this)">6 Rules</button>
+    <button class="tab-btn" onclick="showTab('positions',this)">Positions</button>
+    <button class="tab-btn" onclick="showTab('tactical',this)">Tactical Roles</button>
+    <button class="tab-btn" onclick="showTab('drills',this)">Drills</button>
+    <button class="tab-btn" onclick="showTab('sessionmap',this)">Session Map</button>
+    <button class="tab-btn" onclick="showTab('calendar',this)">24-Week Plan</button>
+    <button class="tab-btn" onclick="showTab('zones',this)">Zone Map</button>
+    <button class="tab-btn" onclick="showTab('analysis',this)">Match Analysis</button>
+    <button class="tab-btn" onclick="showTab('scout',this)">Scout Report</button>
+    <button class="tab-btn" onclick="showTab('compare',this)">Game Comparison</button>
+  </div>
+</nav>
+
+<!-- PHILOSOPHY -->
+<section class="page active" id="page-philosophy">
+  <p class="sec-head">Our Football Philosophy</p>
+  <p class="sec-sub">Why positional football is our edge against international competition</p>
+  <div class="two-col" style="margin-bottom:14px">
+    <div class="card"><div class="card-head">Core Principle</div><p style="font-size:13px;line-height:1.7;color:rgba(255,255,255,0.85)">The <strong style="color:var(--gold)">ball does the running</strong>, not the legs. Every player owns a zone. We play through structure, not individual effort. Smart football beats fast football — especially at 35+.</p></div>
+    <div class="card"><div class="card-head">Against International Teams</div><p style="font-size:13px;line-height:1.7;color:rgba(255,255,255,0.85)">Teams from other countries will be athletic and organised. Our equaliser is <strong style="color:var(--gold)">positional discipline</strong>. A structured 35+ squad that knows its zones will outlast any team playing on raw athleticism.</p></div>
+  </div>
+  <div class="card">
+    <div class="card-head">System Overview</div>
+    <div class="rule-row"><div class="rule-lbl">Formation (Primary)</div><div class="rule-val">2-3-1 — Positional / Tika-taka build-up. GK starts every attack.</div></div>
+    <div class="rule-row"><div class="rule-lbl">Formation (Secondary)</div><div class="rule-val">3-2-1 — Defensive block. Used when protecting a lead. CM calls "Three at the back!"</div></div>
+    <div class="rule-row"><div class="rule-lbl">Key Concept</div><div class="rule-val">Numerical superiority in every zone. Always have a passing option. Never be isolated.</div></div>
+    <div class="rule-row"><div class="rule-lbl">35+ Adaptation</div><div class="rule-val">Short sprints only. Recycle through structure. Walk back into shape — never sprint into chaos.</div></div>
+    <div class="rule-row"><div class="rule-lbl">Pressing</div><div class="rule-val">Press only on 3 defined triggers. CM calls the press — everyone follows. One lone presser wastes energy.</div></div>
+    <div class="rule-row"><div class="rule-lbl">Session Format</div><div class="rule-val">2 hours · Warm-up 15 min → Drill A 25 min → Break 5 min → Drill B 25 min → Break 5 min → Scrimmage 10+10 → Debrief 10 min</div></div>
+    <div class="rule-row"><div class="rule-lbl">Target</div><div class="rule-val">   </div></div>
+  </div>
+  <div class="card" style="background:rgba(13,27,42,0.6)">
+    <div class="card-head">Session Structure — Every Training (2 Hours)</div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0">
+      <div style="text-align:center;padding:12px 8px;border-right:1px solid rgba(255,255,255,0.07)"><div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:#185FA5;line-height:1">15</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:#fff;margin:3px 0">Warm-Up</div><div style="font-size:10px;color:rgba(255,255,255,0.4);line-height:1.3">Passing pairs, dynamic stretch</div></div>
+      <div style="text-align:center;padding:12px 8px;border-right:1px solid rgba(255,255,255,0.07)"><div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:#1A7A4A;line-height:1">25</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:#fff;margin:3px 0">Drill A</div><div style="font-size:10px;color:rgba(255,255,255,0.4);line-height:1.3">Positional / tactical</div></div>
+      <div style="text-align:center;padding:12px 8px;border-right:1px solid rgba(255,255,255,0.07)"><div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:#1A7A4A;line-height:1">25</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:#fff;margin:3px 0">Drill B</div><div style="font-size:10px;color:rgba(255,255,255,0.4);line-height:1.3">Patterns / game intel</div></div>
+      <div style="text-align:center;padding:12px 8px;border-right:1px solid rgba(255,255,255,0.07)"><div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:#CC5500;line-height:1">10+10</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:#fff;margin:3px 0">Scrimmage</div><div style="font-size:10px;color:rgba(255,255,255,0.4);line-height:1.3">7v7 · 5 min HT coaching</div></div>
+      <div style="text-align:center;padding:12px 8px"><div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:#26215C;line-height:1">10</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:#fff;margin:3px 0">Debrief</div><div style="font-size:10px;color:rgba(255,255,255,0.4);line-height:1.3">1 win · 1 fix · done</div></div>
+    </div>
+    <div style="background:rgba(203,154,0,0.07);border-top:1px solid rgba(203,154,0,0.2);padding:9px 14px;display:flex;gap:20px;flex-wrap:wrap">
+      <span style="font-size:11px;color:rgba(255,255,255,0.65)"><strong style="color:var(--gold)">Water breaks:</strong> 5 min after each drill</span>
+      <span style="font-size:11px;color:rgba(255,255,255,0.65)"><strong style="color:var(--gold)">HT:</strong> one coaching point only</span>
+      <span style="font-size:11px;color:rgba(255,255,255,0.65)"><strong style="color:var(--gold)">Scrimmage focus:</strong> Shape. Ball does the running.</span>
+    </div>
+  </div>
+  <!-- TIKI-TAKA PRINCIPLES -->
+  <div class="card" style="margin-top:4px;border-left:4px solid var(--gold)">
+    <div class="card-head">Tiki-Taka Principles — The Ball Does the Running</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+      <div style="background:rgba(0,0,0,0.2);border-radius:7px;padding:12px">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:#85B7EB;margin-bottom:6px;letter-spacing:.5px">NUMERICAL SUPERIORITY</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.72);line-height:1.65">Always create a 2v1 or 3v2 in every zone. Never be isolated. The moment a player is outnumbered — move the ball. We do not dribble out of trouble. We pass out of trouble.</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.2);border-radius:7px;padding:12px">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:#5DCAA5;margin-bottom:6px;letter-spacing:.5px">POSITIONAL SUPERIORITY</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.72);line-height:1.65">Occupy the spaces that hurt the opposition most. Before you receive the ball — you must already know where you are going to play it. Scanning is not optional. It is the difference between a good team and a great one.</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.2);border-radius:7px;padding:12px">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:#AFA9EC;margin-bottom:6px;letter-spacing:.5px">QUALITATIVE SUPERIORITY</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.72);line-height:1.65">10+ years of experience in every player. We use that experience to make better decisions faster. When we have the ball — we control the game clock. Tired opponents make mistakes. We do not chase the game. We set the tempo.</div>
+      </div>
+    </div>
+  </div>
+  <!-- POSITIONAL CONCEPTS -->
+  <div class="card" style="margin-top:12px">
+    <div class="card-head">Key Positional Concepts</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div style="border-left:3px solid #EF9F27;padding:10px 12px;background:rgba(0,0,0,0.15);border-radius:0 6px 6px 0">
+        <div style="font-size:12px;font-weight:700;color:#EF9F27;margin-bottom:4px">HALF-SPACES</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.72);line-height:1.6">The zones between the centre and the wide areas. This is where our WMs operate. Defences struggle to cover half-spaces — they must choose between protecting the centre or the wide area. Our WMs exploit that indecision every time.</div>
+      </div>
+      <div style="border-left:3px solid #F09595;padding:10px 12px;background:rgba(0,0,0,0.15);border-radius:0 6px 6px 0">
+        <div style="font-size:12px;font-weight:700;color:#F09595;margin-bottom:4px">THIRD-MAN RUNS</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.72);line-height:1.6">Player A passes to Player B — Player C makes a run to receive from Player B. The third man is never tracked because defenders follow the ball, not the run. WM arriving late into the box is a third-man run. This is how we score.</div>
+      </div>
+      <div style="border-left:3px solid #5DCAA5;padding:10px 12px;background:rgba(0,0,0,0.15);border-radius:0 6px 6px 0">
+        <div style="font-size:12px;font-weight:700;color:#5DCAA5;margin-bottom:4px">VERTICAL COMPACTNESS</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.72);line-height:1.6">The distance between our defensive and attacking lines must never exceed 25-30 metres. This means opposition cannot play between our lines. It forces them wide or backwards. Compactness is how we press as a unit without leaving gaps.</div>
+      </div>
+      <div style="border-left:3px solid #AFA9EC;padding:10px 12px;background:rgba(0,0,0,0.15);border-radius:0 6px 6px 0">
+        <div style="font-size:12px;font-weight:700;color:#AFA9EC;margin-bottom:4px">POSITIONAL ROTATIONS</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.72);line-height:1.6">Players can temporarily leave their zone — but only if another player immediately covers it. ST drops deep: WM fills the striker zone. WM overlaps: CM slides wide temporarily. The zone is always occupied. The player in it changes.</div>
+      </div>
+      <div style="border-left:3px solid #85B7EB;padding:10px 12px;background:rgba(0,0,0,0.15);border-radius:0 6px 6px 0">
+        <div style="font-size:12px;font-weight:700;color:#85B7EB;margin-bottom:4px">PRESSING TRAPS</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.72);line-height:1.6">We do not press randomly. We set a trap. Force the ball to one side with our shape, cut off the escape route, then press on the trigger. The opposition feels the pressure before we even press — because our shape forces them where we want them.</div>
+      </div>
+      <div style="border-left:3px solid var(--gold);padding:10px 12px;background:rgba(0,0,0,0.15);border-radius:0 6px 6px 0">
+        <div style="font-size:12px;font-weight:700;color:var(--gold);margin-bottom:4px">CONTROLLED TRANSITIONS</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.72);line-height:1.6">The moment we win the ball — we do not launch immediately. We take one breath, find the right pass, and then transition. The moment we lose the ball — we press for 6 seconds. If we do not win it back in 6 seconds — we drop into shape. No chasing.</div>
+      </div>
+    </div>
+  </div>
+  <div class="three-col" style="margin-top:12px">
+    <div class="stat-box"><div class="stat-num">24</div><div class="stat-lbl">Weeks of Prep</div></div>
+    <div class="stat-box"><div class="stat-num">12</div><div class="stat-lbl">Positional Drills</div></div>
+    <div class="stat-box"><div class="stat-num">6</div><div class="stat-lbl">Rules to Master</div></div>
+  </div>
+</section>
+
+<!-- FORMATION -->
+<section class="page" id="page-formation">
+  <p class="sec-head">Formation Guide</p>
+  <p class="sec-sub">Primary: 2-3-1 &nbsp;·&nbsp; Secondary: 3-2-1 (defensive)</p>
+  <div class="two-col">
+    <div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--gold);letter-spacing:1px;margin-bottom:8px">2-3-1 — ATTACK / BUILD-UP</div>
+      <div class="pitch-wrap">
+        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="fa1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#FAC775" stroke-width="1.5"/></marker></defs>
+          <rect width="300" height="400" fill="#2d7a3a"/>
+          <rect width="300" height="400" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.5" rx="5"/>
+          <line x1="0" y1="200" x2="300" y2="200" stroke="#fff" stroke-width="1" opacity="0.4"/>
+          <circle cx="150" cy="200" r="42" fill="none" stroke="#fff" stroke-width="1" opacity="0.4"/>
+          <rect x="90" y="0" width="120" height="70" fill="none" stroke="#fff" stroke-width="1" opacity="0.3"/>
+          <rect x="115" y="0" width="70" height="38" fill="none" stroke="#fff" stroke-width="1" opacity="0.25"/>
+          <rect x="90" y="330" width="120" height="70" fill="none" stroke="#fff" stroke-width="1" opacity="0.3"/>
+          <rect x="115" y="362" width="70" height="38" fill="none" stroke="#fff" stroke-width="1" opacity="0.25"/>
+          <!-- Zone fills -->
+          <rect x="1" y="320" width="298" height="78" fill="#0C447C" opacity="0.35"/>
+          <rect x="1" y="205" width="130" height="117" fill="#083F19" opacity="0.38"/>
+          <rect x="169" y="205" width="130" height="117" fill="#083F19" opacity="0.38"/>
+          <rect x="85" y="148" width="130" height="174" fill="#26215C" opacity="0.38"/>
+          <rect x="1" y="108" width="148" height="200" fill="#412402" opacity="0.32"/>
+          <rect x="195" y="108" width="104" height="200" fill="#412402" opacity="0.32"/>
+          <rect x="55" y="22" width="190" height="148" fill="#501313" opacity="0.35"/>
+          <!-- Arrows -->
+          <line x1="150" y1="370" x2="75" y2="328" stroke="#FAC775" stroke-width="1" stroke-dasharray="4 3" opacity="0.5" marker-end="url(#fa1)"/>
+          <line x1="150" y1="370" x2="225" y2="328" stroke="#FAC775" stroke-width="1" stroke-dasharray="4 3" opacity="0.5" marker-end="url(#fa1)"/>
+          <line x1="75" y1="312" x2="138" y2="272" stroke="#FAC775" stroke-width="1" stroke-dasharray="4 3" opacity="0.5" marker-end="url(#fa1)"/>
+          <line x1="225" y1="312" x2="162" y2="272" stroke="#FAC775" stroke-width="1" stroke-dasharray="4 3" opacity="0.5" marker-end="url(#fa1)"/>
+          <line x1="140" y1="255" x2="55" y2="220" stroke="#FAC775" stroke-width="1" stroke-dasharray="4 3" opacity="0.5" marker-end="url(#fa1)"/>
+          <line x1="160" y1="255" x2="245" y2="220" stroke="#FAC775" stroke-width="1" stroke-dasharray="4 3" opacity="0.5" marker-end="url(#fa1)"/>
+          <!-- Players -->
+          <circle cx="150" cy="368" r="17" fill="#0C447C" stroke="#85B7EB" stroke-width="2"/>
+          <text x="150" y="364" text-anchor="middle" dominant-baseline="central" font-family="Bebas Neue,sans-serif" font-size="10" fill="#fff">GK</text>
+          <circle cx="68" cy="318" r="16" fill="#083F19" stroke="#5DCAA5" stroke-width="2"/>
+          <text x="68" y="315" text-anchor="middle" dominant-baseline="central" font-family="Bebas Neue,sans-serif" font-size="9" fill="#fff">CB</text>
+          <text x="68" y="326" text-anchor="middle" font-family="Barlow,sans-serif" font-size="7" fill="#9FE1CB">Left</text>
+          <circle cx="232" cy="318" r="16" fill="#083F19" stroke="#5DCAA5" stroke-width="2"/>
+          <text x="232" y="315" text-anchor="middle" dominant-baseline="central" font-family="Bebas Neue,sans-serif" font-size="9" fill="#fff">CB</text>
+          <text x="232" y="326" text-anchor="middle" font-family="Barlow,sans-serif" font-size="7" fill="#9FE1CB">Right</text>
+          <circle cx="150" cy="258" r="18" fill="#26215C" stroke="#AFA9EC" stroke-width="2.5"/>
+          <text x="150" y="254" text-anchor="middle" dominant-baseline="central" font-family="Bebas Neue,sans-serif" font-size="10" fill="#fff">CM</text>
+          <text x="150" y="265" text-anchor="middle" font-family="Barlow,sans-serif" font-size="7" fill="#CECBF6">PIVOT</text>
+          <circle cx="48" cy="212" r="16" fill="#412402" stroke="#EF9F27" stroke-width="2"/>
+          <text x="48" y="209" text-anchor="middle" dominant-baseline="central" font-family="Bebas Neue,sans-serif" font-size="8" fill="#fff">WML</text>
+          <circle cx="252" cy="212" r="16" fill="#412402" stroke="#EF9F27" stroke-width="2"/>
+          <text x="252" y="209" text-anchor="middle" dominant-baseline="central" font-family="Bebas Neue,sans-serif" font-size="8" fill="#fff">WMR</text>
+          <circle cx="150" cy="152" r="17" fill="#501313" stroke="#F09595" stroke-width="2"/>
+          <text x="150" y="152" text-anchor="middle" dominant-baseline="central" font-family="Bebas Neue,sans-serif" font-size="10" fill="#fff">ST</text>
+        </svg>
+      </div>
+    </div>
+    <div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--gold);letter-spacing:1px;margin-bottom:8px">POSITION ROLES</div>
+      <div class="pos-card" style="background:rgba(12,68,124,0.2);border-color:#85B7EB"><div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:#85B7EB;margin-bottom:4px">GK — Goalkeeper</div><div style="font-size:11px;color:rgba(255,255,255,0.72);line-height:1.5">First attacker. Always look for short pass to CB. Never hoof long. Come off line to sweep. Always the reset option.</div><div style="font-size:10px;color:rgba(255,255,255,0.32);margin-top:4px;font-style:italic">🚫 Never go long without purpose</div></div>
+      <div class="pos-card" style="background:rgba(8,63,25,0.2);border-color:#5DCAA5"><div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:#5DCAA5;margin-bottom:4px">CB Left &amp; CB Right</div><div style="font-size:11px;color:rgba(255,255,255,0.72);line-height:1.5">Stay wide apart. Stretch the pitch. One always holds when the other steps out. First pass: CM. Second: opposite CB. Third: GK reset.</div><div style="font-size:10px;color:rgba(255,255,255,0.32);margin-top:4px;font-style:italic">🚫 Never both advance · Never both go narrow</div></div>
+      <div class="pos-card" style="background:rgba(38,33,92,0.25);border-color:#AFA9EC"><div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:#AFA9EC;margin-bottom:4px">CM — The Pivot</div><div style="font-size:11px;color:rgba(255,255,255,0.72);line-height:1.5">Every attack flows through this zone. Always available. Calls the press. Screens in defence. Controls the tempo.</div><div style="font-size:10px;color:#F09595;margin-top:4px;font-style:italic;font-weight:700">🚫 NEVER crosses halfway — this gap caused the 5-0</div></div>
+      <div class="pos-card" style="background:rgba(65,36,2,0.2);border-color:#EF9F27"><div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:#EF9F27;margin-bottom:4px">WM Left &amp; WM Right</div><div style="font-size:11px;color:rgba(255,255,255,0.72);line-height:1.5">Own the half-spaces. Ball near: support close. Ball far: hold wide, open the switch pass. Arrive LATE into the box — you won't be tracked.</div><div style="font-size:10px;color:rgba(255,255,255,0.32);margin-top:4px;font-style:italic">🚫 Never both go central</div></div>
+      <div class="pos-card" style="background:rgba(80,19,19,0.2);border-color:#F09595"><div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:#F09595;margin-bottom:4px">ST — Striker</div><div style="font-size:11px;color:rgba(255,255,255,0.72);line-height:1.5">Drop deep to receive. Hold under pressure. Link play for WM late runs. Press their GK to slow build-up.</div><div style="font-size:10px;color:rgba(255,255,255,0.32);margin-top:4px;font-style:italic">🚫 No contested power shots · Find the extra pass</div></div>
+    </div>
+  </div>
+  <div style="margin-top:18px">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--gold);letter-spacing:1px;margin-bottom:8px">3-2-1 — DEFENSIVE BLOCK (When protecting a lead)</div>
+    <div class="card" style="display:grid;grid-template-columns:160px 1fr;gap:18px;align-items:start">
+      <div class="pitch-wrap"><svg viewBox="0 0 180 230" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="230" fill="#2d7a3a"/><rect width="180" height="230" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.5" rx="4"/><rect x="1" y="170" width="178" height="58" fill="#0C447C" opacity="0.38"/><rect x="1" y="100" width="54" height="72" fill="#083F19" opacity="0.45"/><rect x="63" y="100" width="54" height="72" fill="#145E35" opacity="0.38"/><rect x="125" y="100" width="54" height="72" fill="#083F19" opacity="0.45"/><rect x="1" y="48" width="86" height="55" fill="#26215C" opacity="0.45"/><rect x="95" y="48" width="84" height="55" fill="#26215C" opacity="0.45"/><rect x="52" y="8" width="76" height="46" fill="#501313" opacity="0.4"/><rect x="55" y="0" width="70" height="40" fill="none" stroke="#fff" stroke-width="1" opacity="0.25"/><circle cx="90" cy="210" r="12" fill="#0C447C" stroke="#85B7EB" stroke-width="1.5"/><text x="90" y="210" text-anchor="middle" dominant-baseline="central" font-family="Bebas Neue,sans-serif" font-size="8" fill="#fff">GK</text><circle cx="26" cy="136" r="11" fill="#083F19" stroke="#5DCAA5" stroke-width="1.5"/><text x="26" y="136" text-anchor="middle" dominant-baseline="central" font-family="Bebas Neue,sans-serif" font-size="7" fill="#fff">CB</text><circle cx="90" cy="130" r="12" fill="#145E35" stroke="#5DCAA5" stroke-width="2"/><text x="90" y="130" text-anchor="middle" dominant-baseline="central" font-family="Bebas Neue,sans-serif" font-size="7" fill="#fff">CB</text><circle cx="154" cy="136" r="11" fill="#083F19" stroke="#5DCAA5" stroke-width="1.5"/><text x="154" y="136" text-anchor="middle" dominant-baseline="central" font-family="Bebas Neue,sans-serif" font-size="7" fill="#fff">CB</text><circle cx="44" cy="76" r="11" fill="#26215C" stroke="#AFA9EC" stroke-width="1.5"/><text x="44" y="73" text-anchor="middle" dominant-baseline="central" font-family="Bebas Neue,sans-serif" font-size="7" fill="#fff">CM</text><text x="44" y="82" text-anchor="middle" font-family="Barlow,sans-serif" font-size="5.5" fill="#CECBF6">Screen</text><circle cx="136" cy="76" r="11" fill="#26215C" stroke="#AFA9EC" stroke-width="1.5"/><text x="136" y="73" text-anchor="middle" dominant-baseline="central" font-family="Bebas Neue,sans-serif" font-size="7" fill="#fff">CM</text><text x="136" y="82" text-anchor="middle" font-family="Barlow,sans-serif" font-size="5.5" fill="#CECBF6">Screen</text><circle cx="90" cy="32" r="12" fill="#501313" stroke="#F09595" stroke-width="1.5"/><text x="90" y="32" text-anchor="middle" dominant-baseline="central" font-family="Bebas Neue,sans-serif" font-size="9" fill="#fff">ST</text></svg></div>
+      <div>
+        <div class="rule-row"><div class="rule-lbl">When to use</div><div class="rule-val">Protecting a lead · Final 10 minutes · Heavy opposition pressure</div></div>
+        <div class="rule-row"><div class="rule-lbl">CM calls it</div><div class="rule-val">"THREE AT THE BACK!" — all players shift immediately. No delay.</div></div>
+        <div class="rule-row"><div class="rule-lbl">3 CBs flat</div><div class="rule-val">Left, Centre, Right. Flat line. No gaps. Nobody steps out. Wide CBs track runners.</div></div>
+        <div class="rule-row"><div class="rule-lbl">Twin CM screen</div><div class="rule-val">Sit in front of back three. Close passing lanes. Win second balls. Do NOT advance.</div></div>
+        <div class="rule-row"><div class="rule-lbl">ST lone striker</div><div class="rule-val">Hold ball to relieve pressure. Press their GK. Guide — don't chase 40 yards.</div></div>
+        <div class="rule-row"><div class="rule-lbl">Counter weapon</div><div class="rule-val">Win ball → launch immediately behind their high line. They push up = more space in behind.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 RULES -->
+<section class="page" id="page-rules">
+  <p class="sec-head">6 Rules Every Player Must Know</p>
+  <p class="sec-sub">Non-negotiable. Print this and give it to every player before the first session.</p>
+  <div class="two-col">
+    <div class="card" style="border-left:3px solid #85B7EB"><div class="card-head" style="color:#85B7EB">Rule 1 — Own your zone</div><p style="font-size:12px;color:rgba(255,255,255,0.8);line-height:1.7;margin-bottom:8px">Never leave your zone unless triggered. Every player has a defined area. If you go forward, someone covers behind. The moment you drift — a passing lane disappears and the shape breaks.</p><div style="font-size:11px;color:var(--gold2);font-style:italic">"Know your zone before you know the ball."</div></div>
+    <div class="card" style="border-left:3px solid #5DCAA5"><div class="card-head" style="color:#5DCAA5">Rule 2 — Triangle support</div><p style="font-size:12px;color:rgba(255,255,255,0.8);line-height:1.7;margin-bottom:8px">Every player on the ball must have 2 passing options. Before you receive — scan and see both. If you only have 1 option, someone is out of position. Triangles move the ball fast. Fast ball = less running = fresher legs.</p><div style="font-size:11px;color:var(--gold2);font-style:italic">"Every pass must create the next triangle."</div></div>
+    <div class="card" style="border-left:3px solid #EF9F27"><div class="card-head" style="color:#EF9F27">Rule 3 — Ball-near / Ball-far</div><p style="font-size:12px;color:rgba(255,255,255,0.8);line-height:1.7;margin-bottom:8px">Ball-near: move close, support the player on the ball. Ball-far: hold your position, stay wide, open the switch pass lane. Never both crowd the same side. Width stretches the defence.</p><div style="font-size:11px;color:var(--gold2);font-style:italic">"Far side holds the switch. Always."</div></div>
+    <div class="card" style="border-left:3px solid #AFA9EC"><div class="card-head" style="color:#AFA9EC">Rule 4 — Reset without panic</div><p style="font-size:12px;color:rgba(255,255,255,0.8);line-height:1.7;margin-bottom:8px">Forward pass blocked? Play back to CM. CM blocked? Back to CB. CB? Reset to GK. Start again. Recycling is not failure — it is intelligence. The team that recycles calmly will always outlast the team that panics.</p><div style="font-size:11px;color:var(--gold2);font-style:italic">"Recycling is intelligence, not failure."</div></div>
+    <div class="card" style="border-left:3px solid #F09595"><div class="card-head" style="color:#F09595">Rule 5 — Press as a unit</div><p style="font-size:12px;color:rgba(255,255,255,0.8);line-height:1.7;margin-bottom:8px">CM calls the press. When CM goes — everyone goes. When CM holds — nobody presses. 3 triggers: (1) their GK has the ball, (2) their CB turns backwards, (3) poor first touch. One lone presser wastes energy and creates gaps.</p><div style="font-size:11px;color:var(--gold2);font-style:italic">"CM calls. Everyone follows. No lone wolves."</div></div>
+    <div class="card" style="border-left:3px solid var(--gold)"><div class="card-head" style="color:var(--gold)">Rule 6 — Shape before sprint</div><p style="font-size:12px;color:rgba(255,255,255,0.8);line-height:1.7;margin-bottom:8px">After every transition — re-establish shape before sprinting. Walk into your position if needed. The 5 seconds it takes to get in position saves 90 minutes of chasing. We are 35+. Shape preserves our legs for when it matters.</p><div style="font-size:11px;color:var(--gold2);font-style:italic">"Walk to shape. Run to attack."</div></div>
+  </div>
+  <!-- BONUS RULES FOR EXPERIENCED PLAYERS -->
+  <div style="margin-top:16px">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--gold);letter-spacing:1px;margin-bottom:10px;text-transform:uppercase">Advanced Rules — For Experienced Players</div>
+    <div class="two-col">
+      <div class="card" style="border-left:3px solid #CB9A00"><div class="card-head" style="color:#CB9A00">Rule 7 — Scan before you receive</div><p style="font-size:12px;color:rgba(255,255,255,0.8);line-height:1.7;margin-bottom:8px">Before the ball arrives at your feet — you must already know where you are passing it. Look over your shoulder. Check your options. The best tiki-taka players make their decision before the touch. First touch goes in the right direction because they already know where they are going.</p><div style="font-size:11px;color:var(--gold2);font-style:italic">"See it before you get it."</div></div>
+      <div class="card" style="border-left:3px solid #CB9A00"><div class="card-head" style="color:#CB9A00">Rule 8 — Move after every pass</div><p style="font-size:12px;color:rgba(255,255,255,0.8);line-height:1.7;margin-bottom:8px">Every pass must be followed by movement. Do not stand and watch. The moment the ball leaves your foot — move to the next position. Either support the receiver or open a new lane. A player who stands still after passing is blocking a passing lane and wasting their own body as a resource.</p><div style="font-size:11px;color:var(--gold2);font-style:italic">"Pass and move. Always."</div></div>
+      <div class="card" style="border-left:3px solid #CB9A00"><div class="card-head" style="color:#CB9A00">Rule 9 — Invite the press, then play through it</div><p style="font-size:12px;color:rgba(255,255,255,0.8);line-height:1.7;margin-bottom:8px">When a pressing team commits — they leave space behind them. Do not panic when pressed. Stay calm, move the ball one more pass, and the space opens up. Experienced players use the press against the presser. Invite them to commit — then play out of their pressure.</p><div style="font-size:11px;color:var(--gold2);font-style:italic">"The press is a gift. Use it."</div></div>
+      <div class="card" style="border-left:3px solid #CB9A00"><div class="card-head" style="color:#CB9A00">Rule 10 — The 6-second counter-press</div><p style="font-size:12px;color:rgba(255,255,255,0.8);line-height:1.7;margin-bottom:8px">The moment we lose the ball — press hard for 6 seconds. The opposition is disorganised. Players are not in shape. This is the highest probability moment to win the ball back. After 6 seconds — if not won — everyone drops into shape immediately. No individual chasing after 6 seconds.</p><div style="font-size:11px;color:var(--gold2);font-style:italic">"6 seconds of fury. Then shape."</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- POSITIONS -->
+<section class="page" id="page-positions">
+  <p class="sec-head">Player Position Cards</p>
+  <p class="sec-sub">Every player should know their card by heart before the first match</p>
+  <div id="pos-container"></div>
+</section>
+
+<!-- DRILLS -->
+<section class="page" id="page-drills">
+  <p class="sec-head">Drill Playbook</p>
+  <p class="sec-sub">12 tournament-grade drills · Built for 10+ year experienced players · Every drill has a consequence</p>
+  <div class="drill-nav" id="drill-nav"></div>
+  <div class="pager">
+    <button class="pager-btn" onclick="prevDrill()">&#8592; Previous</button>
+    <span class="pager-count" id="drill-counter">Drill 1 of 12</span>
+    <button class="pager-btn" onclick="nextDrill()">Next &#8594;</button>
+  </div>
+  <div class="drill-panel" id="drill-panel"></div>
+</section>
+
+<!-- SESSION MAP -->
+<section class="page" id="page-sessionmap">
+  <p class="sec-head">Session Map</p>
+  <p class="sec-sub">Every session planned · Exact drills · Exact minutes · Week by week</p>
+  <div class="card" style="margin-bottom:18px">
+    <div class="card-head">Session Structure — Every Training</div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0">
+      <div style="text-align:center;padding:10px 6px;border-right:1px solid rgba(255,255,255,0.07)"><div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#185FA5">15</div><div style="font-size:11px;font-weight:700;font-family:'Barlow Condensed',sans-serif">Warm-Up</div></div>
+      <div style="text-align:center;padding:10px 6px;border-right:1px solid rgba(255,255,255,0.07)"><div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#1A7A4A">25</div><div style="font-size:11px;font-weight:700;font-family:'Barlow Condensed',sans-serif">Drill A</div></div>
+      <div style="text-align:center;padding:10px 6px;border-right:1px solid rgba(255,255,255,0.07)"><div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#1A7A4A">25</div><div style="font-size:11px;font-weight:700;font-family:'Barlow Condensed',sans-serif">Drill B</div></div>
+      <div style="text-align:center;padding:10px 6px;border-right:1px solid rgba(255,255,255,0.07)"><div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#CC5500">10+10</div><div style="font-size:11px;font-weight:700;font-family:'Barlow Condensed',sans-serif">Scrimmage</div></div>
+      <div style="text-align:center;padding:10px 6px"><div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#26215C">10</div><div style="font-size:11px;font-weight:700;font-family:'Barlow Condensed',sans-serif">Debrief</div></div>
+    </div>
+  </div>
+  <div id="sm-container"></div>
+</section>
+
+<!-- 24-WEEK CALENDAR -->
+<section class="page" id="page-calendar">
+  <p class="sec-head">24-Week Training Plan</p>
+  <p class="sec-sub">April 20 → October 3, 2026 · </p>
+  <div id="cal-container"></div>
+</section>
+
+<!-- ZONE MAP -->
+<section class="page" id="page-zones">
+  <p class="sec-head">Position Zone Map</p>
+  <p class="sec-sub">2-3-1 Formation · All zones · One picture</p>
+  <div class="zone-wrap">
+    <div class="pitch-wrap">
+      <svg id="zone-pitch" viewBox="0 0 380 560" xmlns="http://www.w3.org/2000/svg">
+        <rect id="zf-gk"  x="2" y="448" width="376" height="108" fill="#0C447C" opacity="0.45"/>
+        <rect id="zf-cbl" x="2" y="285" width="158" height="165" fill="#083F19" opacity="0.50"/>
+        <rect id="zf-cbr" x="220" y="285" width="158" height="165" fill="#083F19" opacity="0.50"/>
+        <rect id="zf-cm"  x="110" y="195" width="160" height="255" fill="#26215C" opacity="0.50"/>
+        <rect id="zf-wml" x="2"   y="148" width="162" height="220" fill="#412402" opacity="0.48"/>
+        <rect id="zf-wmr" x="216" y="148" width="162" height="220" fill="#412402" opacity="0.48"/>
+        <rect id="zf-st"  x="80"  y="42"  width="220" height="180" fill="#501313" opacity="0.44"/>
+        <rect x="2" y="2" width="376" height="556" fill="none" stroke="#fff" stroke-width="2" opacity="0.6" rx="6"/>
+        <line x1="2" y1="280" x2="378" y2="280" stroke="#fff" stroke-width="1.5" opacity="0.45"/>
+        <circle cx="190" cy="280" r="50" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.45"/>
+        <circle cx="190" cy="280" r="3" fill="#fff" opacity="0.6"/>
+        <rect x="95" y="2" width="190" height="92" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.35"/>
+        <rect x="128" y="2" width="124" height="50" fill="none" stroke="#fff" stroke-width="1" opacity="0.25"/>
+        <rect x="148" y="2" width="84" height="13" fill="none" stroke="#fff" stroke-width="1.8" opacity="0.6"/>
+        <rect x="95" y="466" width="190" height="92" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.35"/>
+        <rect x="128" y="508" width="124" height="50" fill="none" stroke="#fff" stroke-width="1" opacity="0.25"/>
+        <rect x="148" y="545" width="84" height="13" fill="none" stroke="#fff" stroke-width="1.8" opacity="0.6"/>
+        <line x1="2" y1="148" x2="378" y2="148" stroke="#fff" stroke-width="0.8" stroke-dasharray="5 4" opacity="0.22"/>
+        <line x1="2" y1="285" x2="378" y2="285" stroke="#fff" stroke-width="0.8" stroke-dasharray="5 4" opacity="0.22"/>
+        <line x1="2" y1="448" x2="378" y2="448" stroke="#fff" stroke-width="0.8" stroke-dasharray="5 4" opacity="0.22"/>
+        <line x1="110" y1="148" x2="110" y2="450" stroke="#fff" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.18"/>
+        <line x1="270" y1="148" x2="270" y2="450" stroke="#fff" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.18"/>
+        <text id="zt-gk"  x="190" y="498" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="11" fill="#85B7EB" opacity="0.9" letter-spacing="2">GK ZONE</text>
+        <text id="zt-cb"  x="190" y="340" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="10" fill="#5DCAA5" opacity="0.9">CB ZONE</text>
+        <text id="zt-cm"  x="190" y="310" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="10" fill="#AFA9EC" opacity="0.9">CM PIVOT</text>
+        <text id="zt-wml" x="48"  y="228" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="9"  fill="#EF9F27" opacity="0.9">WML</text>
+        <text id="zt-wmr" x="332" y="228" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="9"  fill="#EF9F27" opacity="0.9">WMR</text>
+        <text id="zt-st"  x="190" y="82"  text-anchor="middle" font-family="Arial Black,sans-serif" font-size="11" fill="#F09595" opacity="0.9" letter-spacing="2">ST ZONE</text>
+        <!-- Players -->
+        <g id="pn-gk" style="cursor:pointer" onclick="activateZone('gk')"><circle cx="190" cy="516" r="20" fill="#0C447C" stroke="#85B7EB" stroke-width="2.5"/><text x="190" y="511" text-anchor="middle" dominant-baseline="central" font-family="Bebas Neue,sans-serif" font-size="12" fill="#fff">GK</text><text x="190" y="525" text-anchor="middle" font-family="Barlow,sans-serif" font-size="7.5" fill="#B5D4F4">Goalkeeper</text></g>
+        <g id="pn-cbl" style="cursor:pointer" onclick="activateZone('cb')"><circle cx="80"  cy="362" r="18" fill="#083F19" stroke="#5DCAA5" stroke-width="2.5"/><text x="80" y="358" text-anchor="middle" dominant-baseline="central" font-family="Bebas Neue,sans-serif" font-size="10" fill="#fff">CB</text><text x="80" y="370" text-anchor="middle" font-family="Barlow,sans-serif" font-size="7" fill="#9FE1CB">Left</text></g>
+        <g id="pn-cbr" style="cursor:pointer" onclick="activateZone('cb')"><circle cx="300" cy="362" r="18" fill="#083F19" stroke="#5DCAA5" stroke-width="2.5"/><text x="300" y="358" text-anchor="middle" dominant-baseline="central" font-family="Bebas Neue,sans-serif" font-size="10" fill="#fff">CB</text><text x="300" y="370" text-anchor="middle" font-family="Barlow,sans-serif" font-size="7" fill="#9FE1CB">Right</text></g>
+        <g id="pn-cm" style="cursor:pointer" onclick="activateZone('cm')"><circle cx="190" cy="278" r="22" fill="#26215C" stroke="#AFA9EC" stroke-width="2.5"/><text x="190" y="274" text-anchor="middle" dominant-baseline="central" font-family="Bebas Neue,sans-serif" font-size="13" fill="#fff">CM</text><text x="190" y="288" text-anchor="middle" font-family="Barlow,sans-serif" font-size="7" fill="#CECBF6">PIVOT</text></g>
+        <g id="pn-wml" style="cursor:pointer" onclick="activateZone('wm')"><circle cx="52"  cy="238" r="18" fill="#412402" stroke="#EF9F27" stroke-width="2.5"/><text x="52" y="234" text-anchor="middle" dominant-baseline="central" font-family="Bebas Neue,sans-serif" font-size="9" fill="#fff">WML</text><text x="52" y="248" text-anchor="middle" font-family="Barlow,sans-serif" font-size="7" fill="#FAC775">Left</text></g>
+        <g id="pn-wmr" style="cursor:pointer" onclick="activateZone('wm')"><circle cx="328" cy="238" r="18" fill="#412402" stroke="#EF9F27" stroke-width="2.5"/><text x="328" y="234" text-anchor="middle" dominant-baseline="central" font-family="Bebas Neue,sans-serif" font-size="9" fill="#fff">WMR</text><text x="328" y="248" text-anchor="middle" font-family="Barlow,sans-serif" font-size="7" fill="#FAC775">Right</text></g>
+        <g id="pn-st" style="cursor:pointer" onclick="activateZone('st')"><circle cx="190" cy="122" r="20" fill="#501313" stroke="#F09595" stroke-width="2.5"/><text x="190" y="118" text-anchor="middle" dominant-baseline="central" font-family="Bebas Neue,sans-serif" font-size="13" fill="#fff">ST</text><text x="190" y="130" text-anchor="middle" font-family="Barlow,sans-serif" font-size="7.5" fill="#F7C1C1">Striker</text></g>
+      </svg>
+    </div>
+    <div>
+      <p style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:10px;font-style:italic">Tap any position to highlight their zone</p>
+      <div id="zone-cards"></div>
+    </div>
+  </div>
+  <div class="three-col" style="margin-top:18px">
+    <div class="card" style="border-left:3px solid #F09595"><div class="card-head" style="color:#F09595;font-size:12px">The Gap Rule — Confirmed in Match</div><div style="font-size:11px;color:rgba(255,255,255,0.72);line-height:1.6">When CM left the pivot zone, the gap between midfield and defence became a highway for counter-attacks. That gap is how Himalaya scored 5. CM stays. Always.</div></div>
+    <div class="card" style="border-left:3px solid #EF9F27"><div class="card-head" style="color:#EF9F27;font-size:12px">The Width Rule</div><div style="font-size:11px;color:rgba(255,255,255,0.72);line-height:1.6">WMs must never both come inside at the same time. If WML goes inside, WMR holds wide. Width creates the switch-and-attack opportunity.</div></div>
+    <div class="card" style="border-left:3px solid #5DCAA5"><div class="card-head" style="color:#5DCAA5;font-size:12px">The Reset Rule</div><div style="font-size:11px;color:rgba(255,255,255,0.72);line-height:1.6">Every position has a reset route. ST to WM to CM to CB to GK. No panic pass. Recycle cleanly and rebuild. Patience beats panic every time.</div></div>
+  </div>
+</section>
+
+<!-- MATCH ANALYSIS -->
+<section class="page" id="page-analysis">
+  <p class="sec-head">Match Analysis Report</p>
+  <p class="sec-sub">Goal Busters FC vs ERFC White · 35+ Winter League 2026 · Confirmed findings</p>
+  <div style="background:linear-gradient(135deg,#1a0505,#3d0f0f);border:1px solid rgba(240,149,149,0.3);border-radius:10px;padding:16px 18px;margin-bottom:18px;text-align:center">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:3px;color:#F09595;margin-bottom:6px">Overall Verdict</div>
+    <p style="font-size:13px;color:rgba(255,255,255,0.85);line-height:1.7">Good individual players. Playing like <strong style="color:var(--gold)">6 individuals + 1 striker</strong> instead of a connected unit. Your biggest gap is not talent — it is <strong style="color:var(--gold)">structure + midfield connectivity.</strong></p>
+  </div>
+  <div class="three-col" style="margin-bottom:18px">
+    <div class="card" style="background:rgba(26,122,74,0.15);border:1px solid rgba(26,122,74,0.3);text-align:center;padding:14px">
+      <div style="font-size:12px;color:#5DCAA5;font-weight:700;margin-bottom:6px">What Worked</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.65);line-height:1.6">High press forced turnovers · GK made critical saves · Wing stretching created central gaps · Good recovery speed</div>
+    </div>
+    <div class="card" style="background:rgba(139,26,26,0.15);border:1px solid rgba(139,26,26,0.3);text-align:center;padding:14px">
+      <div style="font-size:12px;color:#F09595;font-weight:700;margin-bottom:6px">What Broke Down</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.65);line-height:1.6">Loose set piece marking · Final ball communication · Mid-defence gap 2nd half · Ball-fixated defenders losing runners</div>
+    </div>
+    <div class="card" style="background:rgba(203,154,0,0.1);border:1px solid rgba(203,154,0,0.3);text-align:center;padding:14px">
+      <div style="font-size:12px;color:var(--gold);font-weight:700;margin-bottom:6px">Season Championship Risk</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.65);line-height:1.6">International teams will punish the mid-defence gap every time · Set piece looseness is a tournament killer</div>
+    </div>
+  </div>
+  <div style="background:var(--navy2);border-radius:10px;overflow:hidden;margin-bottom:14px">
+    <div style="background:rgba(139,26,26,0.4);padding:10px 14px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:#fff;letter-spacing:1px">3 CONFIRMED PROBLEMS — MAPPED TO DRILLS</div>
+    <div class="ma-finding">
+      <div class="ma-left"><div class="ma-title" style="color:#F09595">Problem 1 — The Gap: CM leaving the pivot</div><div class="ma-text">Every time you lost the ball pushing high, a massive gap opened between midfield and defence. Himalaya exploited this with quick 2-pass counters — isolated CBs in 2v1 and 3v2 every time. Confirmed in both the ERFC and Himalaya games.</div><div style="margin-top:8px;font-size:11px;color:#F09595;font-weight:700">This is the single biggest reason you lost 5-0.</div></div>
+      <div class="ma-right"><div class="ma-title" style="color:var(--gold)">Drill Fix — Priority 1</div><div><span class="drill-fix-tag" style="background:rgba(24,95,165,0.25);color:#85B7EB;border:1px solid rgba(24,95,165,0.5)">D1 Rondo — Week 1</span></div><div style="font-size:11px;color:rgba(255,255,255,0.6);margin:4px 0 8px;line-height:1.5">CM wears a bib. Cannot cross halfway during any attack rep. Leave zone = swap with presser immediately.</div><div><span class="drill-fix-tag" style="background:rgba(204,85,0,0.25);color:#EF9F27;border:1px solid rgba(204,85,0,0.5)">D6 Shape After Loss — Week 2</span></div><div style="font-size:11px;color:rgba(255,255,255,0.6);margin-top:4px;line-height:1.5">5-second rule. Reset immediately after every turnover.</div></div>
+    </div>
+    <div class="ma-finding">
+      <div class="ma-left"><div class="ma-title" style="color:#F09595">Problem 2 — Final Third: Power shots not placement</div><div class="ma-text">Multiple opportunities wasted by shooting from distance when a simple lateral pass to an unmarked teammate would have been an open goal. Players not scanning before receiving. Placement into corners beats every GK at this level.</div></div>
+      <div class="ma-right"><div class="ma-title" style="color:var(--gold)">Drill Fix — Priority 2</div><div><span class="drill-fix-tag" style="background:rgba(139,26,26,0.25);color:#F09595;border:1px solid rgba(139,26,26,0.5)">D8 ST Hold &amp; Finish — Week 8</span></div><div style="font-size:11px;color:rgba(255,255,255,0.6);margin:4px 0 8px;line-height:1.5">ST must call the arriving player name before releasing. Forces the "extra pass" habit.</div><div><span class="drill-fix-tag" style="background:rgba(26,122,74,0.25);color:#5DCAA5;border:1px solid rgba(26,122,74,0.5)">D4 Zone Invasion — Week 9</span></div><div style="font-size:11px;color:rgba(255,255,255,0.6);margin-top:4px;line-height:1.5">Shot only after ball touched by 2 players in final third. Kills the rushed shot habit.</div></div>
+    </div>
+    <div class="ma-finding">
+      <div class="ma-left"><div class="ma-title" style="color:#F09595">Problem 3 — Set Pieces: Ball-watching not marking</div><div class="ma-text">On defensive corners and free kicks, players watch the ball in flight instead of marking their runner. GK communication not being followed. "Away!" and "Keeper!" calls must be obeyed immediately. Cheap goals are set piece goals.</div></div>
+      <div class="ma-right"><div class="ma-title" style="color:var(--gold)">Drill Fix — Priority 3 — Move to Week 4</div><div><span class="drill-fix-tag" style="background:rgba(38,33,92,0.25);color:#AFA9EC;border:1px solid rgba(38,33,92,0.5)">D10 Set Piece Precision — Week 4</span></div><div style="font-size:11px;color:rgba(255,255,255,0.6);margin:4px 0;line-height:1.5">Body contact rule: moment the ball is struck, every defender physically touches their assigned runner. Not watch. Not track. Touch.</div><div style="margin-top:8px;padding:7px 10px;background:rgba(139,26,26,0.2);border-radius:5px;font-size:11px;color:#F09595;font-weight:700">Move D10 from Week 15 to Week 4 — do not wait.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCOUT REPORT -->
+<section class="page" id="page-scout">
+  <p class="sec-head">Scout Report — DFW Himalaya</p>
+  <p class="sec-sub">Tournament winners · Likely Season Championship opponents · How to beat them</p>
+  <div style="background:linear-gradient(135deg,#1a0505,#3d0f0f);border:1px solid rgba(240,149,149,0.3);border-radius:10px;padding:16px 18px;margin-bottom:18px">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:#F09595;margin-bottom:6px">DFW HIMALAYA — SCOUTED FROM MATCH FOOTAGE</div>
+    <p style="font-size:12px;color:rgba(255,255,255,0.75);line-height:1.7">Beat Goal Busters 5-0 in group stage. Won the tournament. Gemini analysis revealed every weakness below from real match footage. These are confirmed vulnerabilities — not guesses.</p>
+  </div>
+  <div class="scout-weakness">
+    <div class="scout-head"><div class="scout-num" style="color:#F09595">1</div><div class="scout-title" style="color:#F09595">HIGH LINE — Massive space behind their defence</div></div>
+    <div class="scout-body">
+      <div class="scout-what"><strong style="color:#fff;display:block;margin-bottom:5px">Confirmed at 4:00 and 12:00 in match footage</strong>Himalaya pushes a very high defensive line. At the 4-minute and 12-minute marks their entire back line is pushed high — leaving massive space in behind. They rely on catching teams offside. One or two quick passes beats their line every time.</div>
+      <div class="scout-exploit"><div class="scout-exploit-title">How we exploit this</div><div class="exploit-item"><div class="exploit-dot">1</div><div>D9 Recycle and Launch — two clean recycles to pull them forward, then instant launch behind their high line. ST runs in behind in space.</div></div><div class="exploit-item"><div class="exploit-dot">2</div><div>ST must time the run to stay onside until the launch trigger. Not early. Time it off the second recycle.</div></div><div class="exploit-item"><div class="exploit-dot">3</div><div>This is your goal-scoring blueprint vs Himalaya. Could give you 2-3 goals.</div></div></div>
+    </div>
+  </div>
+  <div class="scout-weakness">
+    <div class="scout-head"><div class="scout-num" style="color:#EF9F27">2</div><div class="scout-title" style="color:#EF9F27">TRANSITION FATIGUE — Recovery runs slow down mid-game</div></div>
+    <div class="scout-body">
+      <div class="scout-what"><strong style="color:#fff;display:block;margin-bottom:5px">Confirmed as match progressed</strong>Himalaya's recovery runs slow down after 15 minutes. Their midfielders don't drop back quickly enough — leaving their back line in 2v1 and 3v2 situations. They are also 35+. Their legs go in the second half too.</div>
+      <div class="scout-exploit"><div class="scout-exploit-title">How we exploit this</div><div class="exploit-item"><div class="exploit-dot">1</div><div>Survive the first 15 in 3-2-1. Let them press and burn energy. Stay compact.</div></div><div class="exploit-item"><div class="exploit-dot">2</div><div>Attack window: minutes 15-25 of each half. Their legs will be gone. Our shape keeps us fresher.</div></div><div class="exploit-item"><div class="exploit-dot">3</div><div>Positional football is designed for exactly this. We save legs. They spend them.</div></div></div>
+    </div>
+  </div>
+  <div class="scout-weakness">
+    <div class="scout-head"><div class="scout-num" style="color:#AFA9EC">3</div><div class="scout-title" style="color:#AFA9EC">SECOND BALL — Poor reactive marking after saves and blocks</div></div>
+    <div class="scout-body">
+      <div class="scout-what"><strong style="color:#fff;display:block;margin-bottom:5px">Confirmed in rebound situations</strong>After saves and blocks, Himalaya's marking breaks down. Players ball-watch instead of picking up runners. A dedicated second-ball runner on our set pieces will arrive unmarked every time.</div>
+      <div class="scout-exploit"><div class="scout-exploit-title">How we exploit this</div><div class="exploit-item"><div class="exploit-dot">1</div><div>D10 Set Piece — attacking corners must include a dedicated second-ball runner outside the box. Himalaya won't pick them up.</div></div><div class="exploit-item"><div class="exploit-dot">2</div><div>Shoot from distance — force their GK into saves. CM arrives late for every rebound.</div></div><div class="exploit-item"><div class="exploit-dot">3</div><div>On their defensive corners — when we win it, launch immediately. Their attackers won't track back fast enough.</div></div></div>
+    </div>
+  </div>
+  <div class="scout-weakness">
+    <div class="scout-head"><div class="scout-num" style="color:#5DCAA5">4</div><div class="scout-title" style="color:#5DCAA5">PSYCHOLOGY — Shape dissolves after 2nd or 3rd goal conceded</div></div>
+    <div class="scout-body">
+      <div class="scout-what"><strong style="color:#fff;display:block;margin-bottom:5px">Confirmed in momentum shifts</strong>After conceding 2-3 goals, Himalaya's tactical shape dissolves. Players start trying to do too much individually. Their collective structure breaks down completely. If Goal Busters hold structure after going behind — Himalaya's panic grows and more chances open.</div>
+      <div class="scout-exploit"><div class="scout-exploit-title">How we exploit this</div><div class="exploit-item"><div class="exploit-dot">1</div><div>D11 Game Management — train the 0-1 down scenario specifically. Shape does NOT change when we concede.</div></div><div class="exploit-item"><div class="exploit-dot">2</div><div>Score first and their shape dissolves immediately. More space opens behind their high line.</div></div><div class="exploit-item"><div class="exploit-dot">3</div><div>CM controls emotion verbally — "Shape! Shape! Shape!" keeps the team calm.</div></div></div>
+    </div>
+  </div>
+  <div style="background:linear-gradient(135deg,#0D1B2A,#1A3A5C);border:1px solid rgba(203,154,0,0.3);border-radius:10px;padding:16px 18px;margin-top:4px">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--gold);margin-bottom:12px">Season Championship GAME PLAN vs DFW HIMALAYA</div>
+    <div class="two-col">
+      <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:var(--gold);margin-bottom:6px;text-transform:uppercase">First 15 Minutes</div><ul style="font-size:11px;color:rgba(255,255,255,0.75);line-height:1.8;padding-left:16px"><li>Play 3-2-1 compact block</li><li>Recycle every ball under pressure</li><li>Do not press unless trigger is clear</li><li>Let Himalaya burn their energy pressing</li><li>GK distributes short — always</li></ul></div>
+      <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:var(--gold);margin-bottom:6px;text-transform:uppercase">Minutes 15-25 — Attack</div><ul style="font-size:11px;color:rgba(255,255,255,0.75);line-height:1.8;padding-left:16px"><li>Shift to 2-3-1 when their legs go</li><li>Switch play immediately when their mid is slow</li><li>Target space behind their high line — D9 launch</li><li>Force their GK into saves — attack second balls</li></ul></div>
+      <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:var(--gold);margin-bottom:6px;text-transform:uppercase">If We Score First</div><ul style="font-size:11px;color:rgba(255,255,255,0.75);line-height:1.8;padding-left:16px"><li>Immediately shift to 3-2-1</li><li>Protect the lead — compact and disciplined</li><li>Let their panic create more space</li><li>Counter on their high press with D9 launch</li></ul></div>
+      <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:var(--gold);margin-bottom:6px;text-transform:uppercase">If We Concede First</div><ul style="font-size:11px;color:rgba(255,255,255,0.75);line-height:1.8;padding-left:16px"><li>Shape does NOT change — stay in 2-3-1</li><li>Continue recycling — do not go direct</li><li>Trust the structure — their shape will dissolve</li><li>CM calls out loud: "Shape! Shape! Shape!"</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- GAME COMPARISON -->
+<section class="page" id="page-compare">
+  <p class="sec-head">Comparative Match Report</p>
+  <p class="sec-sub">vs ERFC White (W) vs DFW Himalaya (0-5 L) · Full tactical comparison</p>
+  <div style="background:linear-gradient(135deg,#1a0a0a,#3d1a1a);border:1px solid rgba(240,149,149,0.3);border-radius:10px;padding:16px 18px;margin-bottom:18px;text-align:center">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:3px;color:#F09595;margin-bottom:6px">THE DECEPTIVE DEFICIT</div>
+    <p style="font-size:12px;color:rgba(255,255,255,0.85);line-height:1.7;max-width:680px;margin:0 auto">The 5-0 does not mean DFW Himalaya were 5x better. It means they were <strong style="color:var(--gold)">clinical where ERFC was not.</strong> You had the ball, the possession, the patterns. One turnover became one goal, every single time.</p>
+  </div>
+  <div style="background:var(--navy2);border-radius:10px;overflow:hidden;margin-bottom:18px">
+    <div style="background:#0D1B2A;padding:10px 14px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--gold);letter-spacing:1px">SIDE-BY-SIDE COMPARISON</div>
+    <div style="overflow-x:auto">
+      <table class="cmp-table">
+        <thead><tr><th style="background:rgba(0,0,0,0.3);color:rgba(255,255,255,0.4)">Feature</th><th style="background:rgba(8,63,25,0.2);color:#5DCAA5;text-align:center">vs ERFC White &#x2713; WIN</th><th style="background:rgba(139,26,26,0.2);color:#F09595;text-align:center">vs DFW Himalaya &#x2717; 0-5</th></tr></thead>
+        <tbody id="cmp-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="two-col" style="margin-bottom:18px">
+    <div style="background:rgba(8,63,25,0.15);border:1px solid rgba(93,202,165,0.25);border-radius:10px;overflow:hidden">
+      <div style="background:rgba(8,63,25,0.4);padding:10px 14px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:#5DCAA5;letter-spacing:.5px">VS ERFC WHITE — WHAT WORKED</div>
+      <div style="padding:13px 14px;display:flex;flex-direction:column;gap:9px">
+        <div style="border-left:3px solid #5DCAA5;padding-left:9px"><div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:2px">Direct &amp; Vertical Play</div><div style="font-size:11px;color:rgba(255,255,255,0.65);line-height:1.5">Used wings effectively, exploited space immediately. Kept ERFC on the back foot and prevented them from building rhythm.</div></div>
+        <div style="border-left:3px solid #5DCAA5;padding-left:9px"><div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:2px">Aggressive High Press</div><div style="font-size:11px;color:rgba(255,255,255,0.65);line-height:1.5">"Roko / press press" calls kept the team organised and reactive. Everyone followed the CM's calls.</div></div>
+        <div style="border-left:3px solid #5DCAA5;padding-left:9px"><div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:2px">Vocal Leadership</div><div style="font-size:11px;color:rgba(255,255,255,0.65);line-height:1.5">"Keeper!", "Side &#2350;&#2375;&#2306;", "Press press" — communication stayed high and kept the shape alive for the full match.</div></div>
+      </div>
+    </div>
+    <div style="background:rgba(139,26,26,0.15);border:1px solid rgba(240,149,149,0.25);border-radius:10px;overflow:hidden">
+      <div style="background:rgba(139,26,26,0.4);padding:10px 14px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:#F09595;letter-spacing:.5px">VS DFW HIMALAYA — WHAT BROKE DOWN</div>
+      <div style="padding:13px 14px;display:flex;flex-direction:column;gap:9px">
+        <div style="border-left:3px solid #F09595;padding-left:9px"><div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:2px">Too Patient Against a Fast Counter Team</div><div style="font-size:11px;color:rgba(255,255,255,0.65);line-height:1.5">Beautiful ball rotation gave Himalaya time to set their shape. Against fast counter teams — be direct like ERFC.</div></div>
+        <div style="border-left:3px solid #F09595;padding-left:9px"><div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:2px">High Press Left Gap Behind</div><div style="font-size:11px;color:rgba(255,255,255,0.65);line-height:1.5">Himalaya bypassed the press with long balls and quick 1-2s. Left defence in 3v2 every time.</div></div>
+        <div style="border-left:3px solid #F09595;padding-left:9px"><div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:2px">Shape Dissolved After 2nd Goal</div><div style="font-size:11px;color:rgba(255,255,255,0.65);line-height:1.5">Players tried to do too much individually. Recovery runs slowed. Communication stopped. 2-0 became 5-0.</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="background:var(--navy2);border-radius:10px;overflow:hidden">
+    <div style="background:#1A3A5C;padding:10px 14px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--gold);letter-spacing:1px">THE COMPLETE TEAM — 3 KEY FIXES</div>
+    <div style="padding:14px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start"><div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:rgba(255,255,255,0.15);line-height:1">1</div><div><div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px">Rule of Two — Always keep 2 CBs + CM behind the ball</div><div style="font-size:11px;color:rgba(255,255,255,0.6);line-height:1.6">At minimum 2 CBs + CM stay back during every attack. Only WMs and ST push forward. This prevents 3v2 situations every time possession is lost. CM wears a bib in training until it is automatic.</div></div></div>
+      <div style="display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start"><div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:rgba(255,255,255,0.15);line-height:1">2</div><div><div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px">Read the opponent — Adapt style based on their threat</div><div style="font-size:11px;color:rgba(255,255,255,0.6);line-height:1.6">Against a fast counter team like Himalaya: be direct and vertical like ERFC. Against a slower team: patient positional build-up. CM reads the game and calls the tempo every match.</div></div></div>
+      <div style="display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start"><div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:rgba(255,255,255,0.15);line-height:1">3</div><div><div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px">Communication stays loud — especially when losing</div><div style="font-size:11px;color:rgba(255,255,255,0.6);line-height:1.6">The calls that won the ERFC game — "roko", "keeper", "press" — must stay loud at 2-0 down. CM and GK must be the loudest voices in the last 15 minutes of a losing game. Vocal leadership is not optional.</div></div></div>
+    </div>
+    <div style="padding:12px 14px;background:rgba(203,154,0,0.06);border-top:1px solid rgba(203,154,0,0.15);text-align:center;font-size:12px;color:rgba(255,255,255,0.8);line-height:1.7">
+      The Complete Team version of Goal Busters FC combines the <strong style="color:#5DCAA5">patience of the DFW game</strong> with the <strong style="color:#EF9F27">defensive urgency of the ERFC game.</strong> That is exactly what 24 weeks of this system builds.
+    </div>
+  </div>
+</section>
+
+
+<!-- TACTICAL ROLES -->
+<section class="page" id="page-tactical">
+  <p class="sec-head">Tactical Roles</p>
+  <p class="sec-sub">Beyond positions — what every player actually does in the system · Tiki-taka philosophy applied</p>
+
+  <!-- THE PIVOT EXPLAINED -->
+  <div class="card" style="border-left:4px solid #AFA9EC;margin-bottom:14px">
+    <div class="card-head" style="color:#AFA9EC">The Pivot — CM Role Deep Dive</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.85);line-height:1.75;margin-bottom:10px">The <strong style="color:#AFA9EC">CM Pivot</strong> is the most important tactical role in a tiki-taka system. The word "pivot" comes from basketball — the player who plants one foot and rotates around it. In football, the CM is the axle of the wheel. The wheel spins. The axle stays still.</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.85);line-height:1.75;margin-bottom:10px">Every attack flows through the CM. Every press is called by the CM. Every defensive shape reset starts from the CM. When the CM disappears from their zone — the team loses its connection. The CBs and forwards become disconnected. The opposition plays between the lines.</div>
+        <div style="padding:10px;background:rgba(139,26,26,0.2);border-radius:6px;border-left:3px solid #F09595;font-size:11px;color:#F09595;font-weight:700">This is exactly what happened against Himalaya — the CM left the pivot zone and the 5 goals followed directly from that gap.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="rule-row"><div class="rule-lbl">Before the ball arrives</div><div class="rule-val">Scan. Know where you are passing before you receive. Decision made before the touch.</div></div>
+        <div class="rule-row"><div class="rule-lbl">When you have the ball</div><div class="rule-val">1-2 touch maximum. Move the ball immediately. You are a junction box — not a dribbler.</div></div>
+        <div class="rule-row"><div class="rule-lbl">When team attacks</div><div class="rule-val">Stay in the central pivot zone. You are the safety net. Never cross halfway.</div></div>
+        <div class="rule-row"><div class="rule-lbl">When team defends</div><div class="rule-val">Screen in front of the CBs. Close the passing lane between their midfield and your CBs.</div></div>
+        <div class="rule-row"><div class="rule-lbl">Press calling</div><div class="rule-val">You see the whole pitch. You call when the trigger hits. Your voice is the team's brain.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INVERTED WINGER / FALSE 9 CONCEPTS -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+    <div class="card" style="border-left:4px solid #EF9F27">
+      <div class="card-head" style="color:#EF9F27">The Half-Space Runner (WM Role)</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.82);line-height:1.7;margin-bottom:10px">In classic 4-3-3 football, wide players hug the touchline. In our 2-3-1 tiki-taka system, the WMs operate in the <strong style="color:#EF9F27">half-spaces</strong> — the zones between the full-back and centre-back channels. This is the most dangerous area in football and the hardest to defend.</div>
+      <div class="rule-row"><div class="rule-lbl">Ball far side</div><div class="rule-val">WMR holds the right half-space wide. Creates the switch option. Opposition must cover you.</div></div>
+      <div class="rule-row"><div class="rule-lbl">Ball near side</div><div class="rule-val">Move into the half-space to support. Create the triangle between CB, CM and yourself.</div></div>
+      <div class="rule-row"><div class="rule-lbl">Attacking move</div><div class="rule-val">Underlap or overlap off the ST hold-up. Time the run — arrive late. Never be tracked.</div></div>
+      <div class="rule-row"><div class="rule-lbl">Defensive duty</div><div class="rule-val">First to press from front. Block their CB's passing lane into midfield on press trigger.</div></div>
+      <div style="margin-top:10px;padding:8px;background:rgba(65,36,2,0.3);border-radius:5px;font-size:11px;color:#EF9F27;font-style:italic">"A WM who arrives at the right moment — in the right half-space — is undefendable. The key word is LATE."</div>
+    </div>
+    <div class="card" style="border-left:4px solid #F09595">
+      <div class="card-head" style="color:#F09595">The False 9 Concept (ST Role)</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.82);line-height:1.7;margin-bottom:10px">Our ST is not a traditional centre-forward who waits in the box. In our system, the ST drops deep into the <strong style="color:#F09595">space between midfield and the opposition's defensive line</strong> — creating confusion for centre-backs who must choose: follow the ST deep and leave space in behind, or hold their line and let the ST receive freely.</div>
+      <div class="rule-row"><div class="rule-lbl">Drop deep</div><div class="rule-val">Receive to feet between their lines. Pull the CB out of position. Create the space behind them.</div></div>
+      <div class="rule-row"><div class="rule-lbl">Hold under pressure</div><div class="rule-val">Back to goal. Shield the ball. Buy time for WMs to arrive. Do not turn unless the lane is clear.</div></div>
+      <div class="rule-row"><div class="rule-lbl">Link play</div><div class="rule-val">Flick-ons, lay-offs, one-twos. The ST is a connector — the WMs are the finishers.</div></div>
+      <div class="rule-row"><div class="rule-lbl">Press from front</div><div class="rule-val">When opposition GK has the ball — press immediately. Guide them towards a corner, not open space.</div></div>
+      <div style="margin-top:10px;padding:8px;background:rgba(80,19,19,0.3);border-radius:5px;font-size:11px;color:#F09595;font-style:italic">"The best strikers in a possession system score 15 goals by creating 30. Be the creator first. The goals follow."</div>
+    </div>
+  </div>
+
+  <!-- SWEEPER KEEPER -->
+  <div class="card" style="border-left:4px solid #85B7EB;margin-bottom:14px">
+    <div class="card-head" style="color:#85B7EB">The Sweeper-Keeper (GK Role)</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.82);line-height:1.7;margin-bottom:8px">In a tiki-taka system, the GK is the <strong style="color:#85B7EB">11th outfield player</strong>. They are not a shot-stopper who stays on their line. They actively participate in build-up play, act as the deepest passing option, and sweep behind the defensive line to cut out through-balls.</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.82);line-height:1.7">When we press high, the GK must push to the edge of the penalty area to act as a sweeper behind the pressing line. When we build from the back, the GK is the first player to receive and the trigger to start every attack.</div>
+      </div>
+      <div>
+        <div class="rule-row"><div class="rule-lbl">Communication</div><div class="rule-val">"Away!" — defenders clear. "Keeper!" — GK takes it. Must be loud, early, and final.</div></div>
+        <div class="rule-row"><div class="rule-lbl">Distribution priority</div><div class="rule-val">1. Short to nearest CB. 2. Switch to far CB. 3. Drive to CM. 4. Long ball as LAST resort only.</div></div>
+        <div class="rule-row"><div class="rule-lbl">Sweeping duty</div><div class="rule-val">When CBs push up — GK covers the space behind. Must read the through-ball before it happens.</div></div>
+        <div class="rule-row"><div class="rule-lbl">Pressing trigger</div><div class="rule-val">When opposition GK has ball — our press triggers. GK must recognise this and prepare for a long ball into space behind.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BALL-PLAYING CB -->
+  <div class="card" style="border-left:4px solid #5DCAA5;margin-bottom:14px">
+    <div class="card-head" style="color:#5DCAA5">Ball-Playing Center Back (CB Role)</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.82);line-height:1.7;margin-bottom:8px">In a traditional system, CBs just defend. In our tiki-taka 2-3-1, the CBs are <strong style="color:#5DCAA5">the first attackers</strong>. They create width at the back, draw opposition forwards out of position, and play precise passes into the CM to start attacks.</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.82);line-height:1.7">The CB must be comfortable with the ball under pressure. When pressed, they do not panic and hoof it long. They reset to the GK. This habit eliminates 80% of turnovers that happen at the back.</div>
+      </div>
+      <div>
+        <div class="rule-row"><div class="rule-lbl">Step out trigger</div><div class="rule-val">When opposition striker drops deep — CB follows only 5-10 yards. Then hands off to CM. Never goes past halfway.</div></div>
+        <div class="rule-row"><div class="rule-lbl">Cover shadow</div><div class="rule-val">Position to block the passing lane into the opposition striker. Force them to go wide or backwards.</div></div>
+        <div class="rule-row"><div class="rule-lbl">Wide positioning</div><div class="rule-val">CBs stay as wide as possible during build-up. This stretches opposition and creates passing angles for CM.</div></div>
+        <div class="rule-row"><div class="rule-lbl">Second ball</div><div class="rule-val">On opposition set pieces — both CBs attack the second ball outside the box. First to the rebound.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEY TIKI-TAKA MOVEMENTS -->
+  <div class="card">
+    <div class="card-head">Key Tiki-Taka Movements — Every Player Must Know These</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+      <div style="background:rgba(0,0,0,0.2);border-radius:7px;padding:11px">
+        <div style="font-size:12px;font-weight:700;color:#CB9A00;margin-bottom:5px">THE RONDO MINDSET</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.7);line-height:1.6">Every drill starts with a rondo because the rondo teaches the tiki-taka mindset: move after you pass, always offer an angle, never stand still. If you are not on the ball — you are creating the next passing option.</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.2);border-radius:7px;padding:11px">
+        <div style="font-size:12px;font-weight:700;color:#CB9A00;margin-bottom:5px">GIVE AND GO (1-2)</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.7);line-height:1.6">The most basic combination in football. Pass and move immediately. The defender cannot track both the ball and the runner. This single movement — done at pace — breaks any defensive block. Every player must do this instinctively.</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.2);border-radius:7px;padding:11px">
+        <div style="font-size:12px;font-weight:700;color:#CB9A00;margin-bottom:5px">THE OVERLAP</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.7);line-height:1.6">When WM receives wide — CM can overlap outside the WM, creating a 2v1. The WM plays inside, CM runs outside. The defender must choose. This movement creates the cross or cutback that leads to goals.</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.2);border-radius:7px;padding:11px">
+        <div style="font-size:12px;font-weight:700;color:#CB9A00;margin-bottom:5px">THE UNDERLAP</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.7);line-height:1.6">WM holds wide, ST or CM runs inside them — cutting through the channel between the opposition full-back and centre-back. Creates a shooting lane or a cut-back opportunity. The underlap is harder to defend than the overlap because it goes towards goal.</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.2);border-radius:7px;padding:11px">
+        <div style="font-size:12px;font-weight:700;color:#CB9A00;margin-bottom:5px">THE SWITCH</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.7);line-height:1.6">When one side is congested — switch the ball quickly to the opposite WM in space. The switch must travel faster than defenders can shift. CB to CM to WM in two touches. The far WM receives in space with time to drive at goal or cross.</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.2);border-radius:7px;padding:11px">
+        <div style="font-size:12px;font-weight:700;color:#CB9A00;margin-bottom:5px">GEGENPRESSING</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.7);line-height:1.6">The moment we lose the ball — we press immediately for 6 seconds. The opposition is disorganised. Their players are out of position from our attack. This is the most dangerous moment to win the ball back. After 6 seconds — if not won — we drop into shape.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p><strong>Goal Busters FC</strong> &nbsp;·&nbsp; Over 35 Division &nbsp;·&nbsp; Positional Football Playbook &nbsp;·&nbsp; Tiki-Taka System</p>
+  
+</footer>
+
+<script>
+function showTab(id,btn){
+  var pages=document.querySelectorAll('.page');
+  for(var i=0;i<pages.length;i++) pages[i].classList.remove('active');
+  var btns=document.querySelectorAll('.tab-btn');
+  for(var i=0;i<btns.length;i++) btns[i].classList.remove('active');
+  document.getElementById('page-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+
+/* POSITIONS DATA */
+var positions=[
+  {col:'#0C447C',str:'#85B7EB',name:'GK — Goalkeeper',rows:[
+    ['Primary role','Start every attack. You are the first attacker, not just the last defender.'],
+    ['Distribution','Always look for short pass to CB first. Only go long if both CBs are closed.'],
+    ['Positioning','Come off your line to sweep. Be available for back-pass — never hide.'],
+    ['Press trigger','GK on ball = our press trigger. Recognise it immediately.'],
+    ['What NOT to do','Never kick long without purpose. Never yell at teammates. Stay composed.']]},
+  {col:'#083F19',str:'#5DCAA5',name:'CB Left & CB Right',rows:[
+    ['Primary role','Control the width at the back. Foundation of every attack.'],
+    ['Positioning','Stay wide apart — stretch the pitch. One CB never advances unless the other holds.'],
+    ['With the ball','Option 1: CM. Option 2: opposite CB. Option 3: GK reset. Never hoof forward.'],
+    ['Without the ball','Hold shape. Track runs into your zone. Communicate with CM constantly.'],
+    ['What NOT to do','Never both go forward. Never play a risky pass under pressure — reset to GK.']]},
+  {col:'#26215C',str:'#AFA9EC',name:'CM — Central Midfielder (The Pivot)',rows:[
+    ['Primary role','The heartbeat. Every attack flows through you. Control the tempo.'],
+    ['Positioning','Always in the passing lane. NEVER cross halfway during an attack.'],
+    ['With the ball','See both wings before you receive. Quick 1-2 touch. Move the ball immediately.'],
+    ['Press trigger','YOU call the press. When you go — everyone goes. When you hold — nobody presses.'],
+    ['What NOT to do','Never go missing. Never drift wide. You are the axis — stay central always.']]},
+  {col:'#412402',str:'#EF9F27',name:'WM Left & WM Right',rows:[
+    ['Primary role','Own your half-space. Connect back line to striker. Create width AND depth.'],
+    ['Positioning','Left mid: left channel. Right mid: right channel. Do not cross over.'],
+    ['With the ball','Options: play into ST feet, switch to opposite WM, or underlap into the box.'],
+    ['Without the ball','Ball on your side: support close. Ball far side: hold position, open the switch.'],
+    ['Arriving in box','Arrive LATE. Do not be tracked. Time your run off the ST hold-up play.']]},
+  {col:'#501313',str:'#F09595',name:'ST — Striker',rows:[
+    ['Primary role','Link play and finish. You are a connector and a closer — not a lone sprinter.'],
+    ['Positioning','Start centre, slightly deeper than expected. Drop to feet to receive.'],
+    ['With the ball','Hold it up. Bring a mid into play. Spin only when the pass behind is on.'],
+    ['Without the ball','Press their GK or CB on the ball. Force them backward. Guide — do not chase.'],
+    ['What NOT to do','Do not chase lost causes. Do not take contested power shots — find the extra pass.']]}
+];
+var posContainer=document.getElementById('pos-container');
+for(var i=0;i<positions.length;i++){
+  var p=positions[i];
+  var rows='';
+  for(var j=0;j<p.rows.length;j++){
+    var bg=j%2===0?'rgba(0,0,0,0.15)':'rgba(0,0,0,0.05)';
+    rows+='<div class="rule-row" style="background:'+bg+';padding:8px 12px;border-radius:4px;margin-bottom:3px"><div class="rule-lbl">'+p.rows[j][0]+'</div><div class="rule-val">'+p.rows[j][1]+'</div></div>';
+  }
+  posContainer.innerHTML+='<div class="card" style="border-left:4px solid '+p.str+';margin-bottom:16px"><div class="card-head" style="color:'+p.str+'">'+p.name+'</div>'+rows+'</div>';
+}
+
+var drillSVGs = {
+  0: '<svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg"><defs><marker id="da0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#FAC775" stroke-width="1.5"/></marker></defs><rect width="280" height="220" fill="#2d7a3a"/><rect width="280" height="220" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.5" rx="4"/><line x1="93" y1="0" x2="93" y2="220" stroke="#fff" stroke-width="0.5" opacity="0.25" stroke-dasharray="4 4"/><line x1="186" y1="0" x2="186" y2="220" stroke="#fff" stroke-width="0.5" opacity="0.25" stroke-dasharray="4 4"/><line x1="0" y1="110" x2="280" y2="110" stroke="#fff" stroke-width="0.5" opacity="0.25" stroke-dasharray="4 4"/><rect x="93" y="73" width="93" height="73" fill="#7F77DD" opacity="0.18" rx="3"/><text x="140" y="115" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#AFA9EC" opacity="0.8">PRESS ZONE</text><circle cx="38" cy="42" r="14" fill="#412402" stroke="#EF9F27" stroke-width="2"/><text x="38" y="38" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="8" fill="#fff">WML</text><text x="38" y="50" text-anchor="middle" font-family="Arial,sans-serif" font-size="6" fill="#FAC775">1-touch</text><circle cx="238" cy="42" r="14" fill="#412402" stroke="#EF9F27" stroke-width="2"/><text x="238" y="38" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="8" fill="#fff">WMR</text><text x="238" y="50" text-anchor="middle" font-family="Arial,sans-serif" font-size="6" fill="#FAC775">1-touch</text><circle cx="38" cy="175" r="14" fill="#083F19" stroke="#5DCAA5" stroke-width="2"/><text x="38" y="171" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="8" fill="#fff">CB</text><text x="38" y="183" text-anchor="middle" font-family="Arial,sans-serif" font-size="6" fill="#5DCAA5">1-touch</text><circle cx="238" cy="175" r="14" fill="#083F19" stroke="#5DCAA5" stroke-width="2"/><text x="238" y="171" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="8" fill="#fff">CB</text><text x="238" y="183" text-anchor="middle" font-family="Arial,sans-serif" font-size="6" fill="#5DCAA5">1-touch</text><circle cx="140" cy="196" r="14" fill="#501313" stroke="#F09595" stroke-width="2"/><text x="140" y="196" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="9" fill="#fff">ST</text><circle cx="116" cy="110" r="12" fill="#A32D2D" stroke="#F09595" stroke-width="1.5"/><text x="116" y="110" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="6" fill="#fff">PRESS</text><circle cx="164" cy="110" r="12" fill="#A32D2D" stroke="#F09595" stroke-width="1.5"/><text x="164" y="110" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="6" fill="#fff">PRESS</text><line x1="38" y1="56" x2="105" y2="98" stroke="#EF9F27" stroke-width="1" stroke-dasharray="4 3" opacity="0.7" marker-end="url(#da0)"/><line x1="238" y1="56" x2="175" y2="98" stroke="#EF9F27" stroke-width="1" stroke-dasharray="4 3" opacity="0.7" marker-end="url(#da0)"/><text x="140" y="15" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#F09595" font-weight="700">Lose ball = press + 5 squat jumps</text></svg>',
+  1: '<svg viewBox="0 0 280 240" xmlns="http://www.w3.org/2000/svg"><defs><marker id="da1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#FAC775" stroke-width="1.5"/></marker></defs><rect width="280" height="240" fill="#2d7a3a"/><rect width="280" height="240" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.5" rx="4"/><line x1="0" y1="60" x2="280" y2="60" stroke="#fff" stroke-width="0.5" opacity="0.25" stroke-dasharray="4 4"/><line x1="0" y1="120" x2="280" y2="120" stroke="#fff" stroke-width="0.5" opacity="0.25" stroke-dasharray="4 4"/><line x1="0" y1="180" x2="280" y2="180" stroke="#fff" stroke-width="0.5" opacity="0.25" stroke-dasharray="4 4"/><circle cx="140" cy="222" r="16" fill="#0C447C" stroke="#85B7EB" stroke-width="2"/><text x="140" y="222" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="10" fill="#fff">GK</text><circle cx="58" cy="168" r="14" fill="#083F19" stroke="#5DCAA5" stroke-width="2"/><text x="58" y="168" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="8" fill="#fff">CBL</text><circle cx="220" cy="168" r="14" fill="#083F19" stroke="#5DCAA5" stroke-width="2"/><text x="220" y="168" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="8" fill="#fff">CBR</text><circle cx="140" cy="114" r="16" fill="#26215C" stroke="#AFA9EC" stroke-width="2.5"/><text x="140" y="114" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="10" fill="#fff">CM</text><circle cx="50" cy="62" r="14" fill="#412402" stroke="#EF9F27" stroke-width="2"/><text x="50" y="62" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="8" fill="#fff">WML</text><circle cx="228" cy="62" r="14" fill="#412402" stroke="#EF9F27" stroke-width="2"/><text x="228" y="62" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="8" fill="#fff">WMR</text><circle cx="98" cy="198" r="11" fill="#A32D2D" stroke="#F09595" stroke-width="1.5"/><text x="98" y="198" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="6" fill="#fff">PRESS</text><circle cx="182" cy="185" r="11" fill="#A32D2D" stroke="#F09595" stroke-width="1.5"/><text x="182" y="185" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="6" fill="#fff">PRESS</text><line x1="140" y1="206" x2="74" y2="182" stroke="#85B7EB" stroke-width="1.5" marker-end="url(#da1)"/><line x1="66" y1="155" x2="128" y2="130" stroke="#5DCAA5" stroke-width="1.5" marker-end="url(#da1)"/><line x1="130" y1="98" x2="62" y2="76" stroke="#AFA9EC" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#da1)"/><line x1="150" y1="98" x2="218" y2="76" stroke="#AFA9EC" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#da1)"/><text x="140" y="14" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#F09595" font-weight="700">Long ball = opponent gets free shot on goal</text></svg>',
+  2: '<svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg"><defs><marker id="da2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#FAC775" stroke-width="1.5"/></marker></defs><rect width="280" height="220" fill="#2d7a3a"/><rect width="280" height="220" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.5" rx="4"/><polygon points="44,28 16,98 72,98" fill="#5DCAA5" opacity="0.12" stroke="#5DCAA5" stroke-width="1.2"/><circle cx="44" cy="28" r="13" fill="#0C447C" stroke="#85B7EB" stroke-width="2"/><text x="44" y="28" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="7" fill="#fff">GK</text><circle cx="16" cy="98" r="13" fill="#412402" stroke="#EF9F27" stroke-width="2"/><text x="16" y="98" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">WML</text><circle cx="72" cy="98" r="13" fill="#083F19" stroke="#5DCAA5" stroke-width="2"/><text x="72" y="98" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">CB</text><line x1="44" y1="41" x2="20" y2="85" stroke="#5DCAA5" stroke-width="1.2" marker-end="url(#da2)"/><line x1="23" y1="98" x2="59" y2="98" stroke="#EF9F27" stroke-width="1.2" marker-end="url(#da2)"/><line x1="69" y1="86" x2="50" y2="41" stroke="#85B7EB" stroke-width="1.2" marker-end="url(#da2)"/><polygon points="140,18 112,108 168,108" fill="#AFA9EC" opacity="0.12" stroke="#AFA9EC" stroke-width="1.2"/><circle cx="140" cy="18" r="13" fill="#26215C" stroke="#AFA9EC" stroke-width="2.5"/><text x="140" y="18" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="8" fill="#fff">CM</text><circle cx="112" cy="108" r="13" fill="#083F19" stroke="#5DCAA5" stroke-width="2"/><text x="112" y="108" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">CBL</text><circle cx="168" cy="108" r="13" fill="#083F19" stroke="#5DCAA5" stroke-width="2"/><text x="168" y="108" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">CBR</text><line x1="140" y1="31" x2="116" y2="95" stroke="#AFA9EC" stroke-width="1.2" marker-end="url(#da2)"/><line x1="119" y1="108" x2="155" y2="108" stroke="#5DCAA5" stroke-width="1.2" marker-end="url(#da2)"/><line x1="165" y1="96" x2="148" y2="31" stroke="#5DCAA5" stroke-width="1.2" marker-end="url(#da2)"/><polygon points="236,28 208,108 264,108" fill="#F09595" opacity="0.12" stroke="#F09595" stroke-width="1.2"/><circle cx="236" cy="28" r="13" fill="#412402" stroke="#EF9F27" stroke-width="2"/><text x="236" y="28" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">WMR</text><circle cx="208" cy="108" r="13" fill="#501313" stroke="#F09595" stroke-width="2"/><text x="208" y="108" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="9" fill="#fff">ST</text><circle cx="264" cy="108" r="13" fill="#26215C" stroke="#AFA9EC" stroke-width="2"/><text x="264" y="108" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="7" fill="#fff">CM</text><line x1="236" y1="41" x2="212" y2="95" stroke="#EF9F27" stroke-width="1.2" marker-end="url(#da2)"/><line x1="215" y1="108" x2="251" y2="108" stroke="#F09595" stroke-width="1.2" marker-end="url(#da2)"/><line x1="260" y1="96" x2="244" y2="41" stroke="#AFA9EC" stroke-width="1.2" marker-end="url(#da2)"/><path d="M72 98 Q100 130 112 108" fill="none" stroke="#CB9A00" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#da2)"/><path d="M168 108 Q188 130 208 108" fill="none" stroke="#CB9A00" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#da2)"/><text x="140" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#CB9A00">switch on whistle</text><text x="140" y="205" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#FAC775">Competition: first triangle to 10 clean sequences wins</text></svg>',
+  3: '<svg viewBox="0 0 280 240" xmlns="http://www.w3.org/2000/svg"><defs><marker id="da3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#FAC775" stroke-width="1.5"/></marker></defs><rect width="280" height="240" fill="#2d7a3a"/><rect width="280" height="240" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.5" rx="4"/><rect x="0" y="0" width="280" height="88" fill="#1D9E75" opacity="0.2"/><text x="140" y="38" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="10" fill="#9FE1CB">FINAL THIRD</text><text x="140" y="52" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#9FE1CB">3 passes here before shooting</text><line x1="0" y1="88" x2="280" y2="88" stroke="#9FE1CB" stroke-width="1.2" stroke-dasharray="5 3" opacity="0.7"/><circle cx="55" cy="145" r="13" fill="#083F19" stroke="#5DCAA5" stroke-width="1.5"/><text x="55" y="145" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="7" fill="#fff">CBL</text><circle cx="140" cy="138" r="14" fill="#26215C" stroke="#AFA9EC" stroke-width="2"/><text x="140" y="138" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="9" fill="#fff">CM</text><circle cx="225" cy="145" r="13" fill="#083F19" stroke="#5DCAA5" stroke-width="1.5"/><text x="225" y="145" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="7" fill="#fff">CBR</text><circle cx="55" cy="192" r="13" fill="#412402" stroke="#EF9F27" stroke-width="1.5"/><text x="55" y="192" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">WML</text><circle cx="225" cy="192" r="13" fill="#412402" stroke="#EF9F27" stroke-width="1.5"/><text x="225" y="192" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">WMR</text><circle cx="140" cy="224" r="13" fill="#501313" stroke="#F09595" stroke-width="1.5"/><text x="140" y="224" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="9" fill="#fff">ST</text><line x1="140" y1="211" x2="140" y2="152" stroke="#F09595" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#da3)"/><line x1="140" y1="124" x2="88" y2="72" stroke="#AFA9EC" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#da3)"/><line x1="88" y1="68" x2="160" y2="48" stroke="#9FE1CB" stroke-width="1.5" marker-end="url(#da3)"/><line x1="160" y1="46" x2="218" y2="32" stroke="#9FE1CB" stroke-width="1.5" marker-end="url(#da3)"/><circle cx="222" cy="24" r="5" fill="#fff" opacity="0.9"/><text x="238" y="22" font-family="Arial,sans-serif" font-size="7" fill="#9FE1CB" font-weight="700">SHOOT!</text><text x="140" y="12" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#F09595" font-weight="700">Illegal shot = penalty kick to opponent</text></svg>',
+  4: '<svg viewBox="0 0 280 240" xmlns="http://www.w3.org/2000/svg"><defs><marker id="da4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#FAC775" stroke-width="1.5"/></marker></defs><rect width="280" height="240" fill="#2d7a3a"/><rect width="280" height="240" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.5" rx="4"/><rect x="84" y="0" width="112" height="52" fill="none" stroke="#fff" stroke-width="1" opacity="0.3"/><circle cx="42" cy="205" r="14" fill="#083F19" stroke="#5DCAA5" stroke-width="2"/><text x="42" y="205" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="8" fill="#fff">CBL</text><circle cx="238" cy="205" r="14" fill="#083F19" stroke="#5DCAA5" stroke-width="2"/><text x="238" y="205" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="8" fill="#fff">CBR</text><circle cx="140" cy="152" r="16" fill="#26215C" stroke="#AFA9EC" stroke-width="2.5"/><text x="140" y="152" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="10" fill="#fff">CM</text><circle cx="50" cy="105" r="14" fill="#412402" stroke="#EF9F27" stroke-width="2"/><text x="50" y="101" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">WML</text><circle cx="228" cy="105" r="14" fill="#412402" stroke="#EF9F27" stroke-width="2"/><text x="228" y="101" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">WMR</text><circle cx="140" cy="55" r="14" fill="#501313" stroke="#F09595" stroke-width="2"/><text x="140" y="55" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="9" fill="#fff">ST</text><circle cx="42" cy="202" r="5" fill="#fff" opacity="0.9"/><line x1="42" y1="191" x2="128" y2="162" stroke="#5DCAA5" stroke-width="1.8" marker-end="url(#da4)"/><text x="82" y="170" font-family="Arial,sans-serif" font-size="6" fill="#5DCAA5">1-touch</text><line x1="140" y1="136" x2="228" y2="115" stroke="#AFA9EC" stroke-width="1.8" marker-end="url(#da4)"/><text x="188" y="122" font-family="Arial,sans-serif" font-size="6" fill="#AFA9EC">1-touch</text><line x1="228" y1="91" x2="155" y2="65" stroke="#EF9F27" stroke-width="1.2" marker-end="url(#da4)"/><line x1="140" y1="41" x2="64" y2="92" stroke="#F09595" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#da4)"/><text x="54" y="120" font-family="Arial,sans-serif" font-size="7" fill="#EF9F27" font-weight="700">LATE RUN!</text><text x="140" y="226" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#F09595" font-weight="700">Under 4 seconds CB-CM-WM. Or the space is gone.</text></svg>',
+  5: '<svg viewBox="0 0 280 240" xmlns="http://www.w3.org/2000/svg"><defs><marker id="da5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#FAC775" stroke-width="1.5"/></marker></defs><rect width="280" height="240" fill="#2d7a3a"/><rect width="280" height="240" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.5" rx="4"/><line x1="0" y1="120" x2="280" y2="120" stroke="#fff" stroke-width="1" opacity="0.35"/><rect x="90" y="8" width="100" height="24" rx="4" fill="#E24B4A"/><text x="140" y="22" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="8" fill="#fff">5 SECONDS</text><circle cx="140" cy="224" r="14" fill="#0C447C" stroke="#85B7EB" stroke-width="2"/><text x="140" y="224" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="9" fill="#fff">GK</text><circle cx="58" cy="182" r="13" fill="#083F19" stroke="#5DCAA5" stroke-width="2"/><text x="58" y="182" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="7" fill="#fff">CBL</text><circle cx="222" cy="182" r="13" fill="#083F19" stroke="#5DCAA5" stroke-width="2"/><text x="222" y="182" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="7" fill="#fff">CBR</text><circle cx="140" cy="146" r="15" fill="#26215C" stroke="#AFA9EC" stroke-width="2"/><text x="140" y="146" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="9" fill="#fff">CM</text><circle cx="55" cy="112" r="13" fill="#412402" stroke="#EF9F27" stroke-width="2"/><text x="55" y="108" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">WML</text><circle cx="225" cy="112" r="13" fill="#412402" stroke="#EF9F27" stroke-width="2"/><text x="225" y="108" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">WMR</text><circle cx="140" cy="80" r="13" fill="#501313" stroke="#F09595" stroke-width="2"/><text x="140" y="80" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="9" fill="#fff">ST</text><rect x="44" y="127" width="70" height="38" rx="3" fill="#E24B4A" opacity="0.12" stroke="#E24B4A" stroke-width="1" stroke-dasharray="3 3"/><circle cx="80" cy="145" r="11" fill="#A32D2D" stroke="#F09595" stroke-width="1.5" opacity="0.7"/><text x="80" y="145" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="5" fill="#fff">OUT OF ZONE</text><text x="140" y="228" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" fill="#F09595">Wrong zone = team concedes a point</text></svg>',
+  6: '<svg viewBox="0 0 280 240" xmlns="http://www.w3.org/2000/svg"><defs><marker id="da6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#FAC775" stroke-width="1.5"/></marker></defs><rect width="280" height="240" fill="#2d7a3a"/><rect width="280" height="240" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.5" rx="4"/><circle cx="140" cy="22" r="14" fill="#A32D2D" stroke="#F09595" stroke-width="2"/><text x="140" y="22" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="7" fill="#fff">OPP GK</text><text x="140" y="44" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="8" fill="#F09595">TRIGGER!</text><circle cx="140" cy="76" r="14" fill="#501313" stroke="#F09595" stroke-width="2"/><text x="140" y="76" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="9" fill="#fff">ST</text><circle cx="62" cy="110" r="13" fill="#412402" stroke="#EF9F27" stroke-width="2"/><text x="62" y="106" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">WML</text><circle cx="218" cy="110" r="13" fill="#412402" stroke="#EF9F27" stroke-width="2"/><text x="218" y="106" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">WMR</text><circle cx="140" cy="148" r="16" fill="#26215C" stroke="#AFA9EC" stroke-width="2.5"/><text x="140" y="144" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="9" fill="#fff">CM</text><text x="140" y="157" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.5" fill="#AFA9EC">COMMANDER</text><circle cx="62" cy="185" r="13" fill="#083F19" stroke="#5DCAA5" stroke-width="2"/><text x="62" y="185" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="7" fill="#fff">CBL</text><circle cx="218" cy="185" r="13" fill="#083F19" stroke="#5DCAA5" stroke-width="2"/><text x="218" y="185" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="7" fill="#fff">CBR</text><rect x="108" y="48" width="64" height="48" rx="3" fill="none" stroke="#F09595" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.5"/><line x1="140" y1="132" x2="140" y2="90" stroke="#AFA9EC" stroke-width="1.8" marker-end="url(#da6)"/><line x1="62" y1="97" x2="110" y2="60" stroke="#EF9F27" stroke-width="1.2" marker-end="url(#da6)"/><line x1="218" y1="97" x2="172" y2="60" stroke="#EF9F27" stroke-width="1.2" marker-end="url(#da6)"/><text x="140" y="228" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#F09595" font-weight="700">Press played through = 2 points to opponent</text></svg>',
+  7: '<svg viewBox="0 0 280 240" xmlns="http://www.w3.org/2000/svg"><defs><marker id="da7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#FAC775" stroke-width="1.5"/></marker></defs><rect width="280" height="240" fill="#2d7a3a"/><rect width="280" height="240" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.5" rx="4"/><rect x="84" y="2" width="112" height="64" fill="none" stroke="#fff" stroke-width="1" opacity="0.3"/><rect x="108" y="2" width="64" height="34" fill="none" stroke="#fff" stroke-width="0.8" opacity="0.2"/><circle cx="140" cy="178" r="15" fill="#26215C" stroke="#AFA9EC" stroke-width="2"/><text x="140" y="178" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="9" fill="#fff">CM</text><circle cx="140" cy="118" r="16" fill="#501313" stroke="#F09595" stroke-width="2.5"/><text x="140" y="118" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="9" fill="#fff">ST</text><circle cx="172" cy="102" r="12" fill="#A32D2D" stroke="#F09595" stroke-width="1.5"/><text x="172" y="102" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="5.5" fill="#fff">DEF1</text><circle cx="158" cy="128" r="11" fill="#A32D2D" stroke="#F09595" stroke-width="1.2" opacity="0.7"/><text x="158" y="128" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="5" fill="#fff">DEF2</text><circle cx="48" cy="148" r="15" fill="#412402" stroke="#EF9F27" stroke-width="2"/><text x="48" y="144" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">WML</text><circle cx="232" cy="148" r="15" fill="#412402" stroke="#EF9F27" stroke-width="2"/><text x="232" y="144" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">WMR</text><line x1="140" y1="163" x2="140" y2="134" stroke="#AFA9EC" stroke-width="1.8" marker-end="url(#da7)"/><circle cx="140" cy="132" r="4" fill="#fff" opacity="0.9"/><line x1="140" y1="102" x2="72" y2="62" stroke="#F09595" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#da7)"/><line x1="48" y1="133" x2="106" y2="100" stroke="#EF9F27" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#da7)"/><text x="32" y="144" font-family="Arial,sans-serif" font-size="7" fill="#EF9F27" font-weight="700">LATE!</text><text x="140" y="226" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#F09595" font-weight="700">Hold min 2 sec under real physical pressure</text></svg>',
+  8: '<svg viewBox="0 0 280 240" xmlns="http://www.w3.org/2000/svg"><defs><marker id="da8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#FAC775" stroke-width="1.5"/></marker></defs><rect width="280" height="240" fill="#2d7a3a"/><rect width="280" height="240" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.5" rx="4"/><line x1="0" y1="62" x2="280" y2="62" stroke="#fff" stroke-width="0.5" opacity="0.25" stroke-dasharray="4 4"/><line x1="0" y1="124" x2="280" y2="124" stroke="#fff" stroke-width="0.5" opacity="0.25" stroke-dasharray="4 4"/><rect x="84" y="220" width="112" height="18" fill="none" stroke="#fff" stroke-width="0.8" opacity="0.25"/><circle cx="140" cy="230" r="13" fill="#0C447C" stroke="#85B7EB" stroke-width="2"/><text x="140" y="230" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="8" fill="#fff">GK</text><circle cx="58" cy="186" r="13" fill="#083F19" stroke="#5DCAA5" stroke-width="2"/><text x="58" y="186" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="7" fill="#fff">CBL</text><circle cx="222" cy="186" r="13" fill="#083F19" stroke="#5DCAA5" stroke-width="2"/><text x="222" y="186" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="7" fill="#fff">CBR</text><circle cx="140" cy="140" r="15" fill="#26215C" stroke="#AFA9EC" stroke-width="2.5"/><text x="140" y="140" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="9" fill="#fff">CM</text><circle cx="48" cy="96" r="13" fill="#412402" stroke="#EF9F27" stroke-width="2"/><text x="48" y="92" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">WML</text><circle cx="140" cy="96" r="12" fill="#A32D2D" stroke="#F09595" stroke-width="1.5"/><text x="140" y="96" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="6" fill="#fff">PRESS</text><circle cx="95" cy="136" r="12" fill="#A32D2D" stroke="#F09595" stroke-width="1.5"/><text x="95" y="136" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="6" fill="#fff">PRESS</text><circle cx="188" cy="136" r="12" fill="#A32D2D" stroke="#F09595" stroke-width="1.5"/><text x="188" y="136" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="6" fill="#fff">PRESS</text><line x1="140" y1="217" x2="140" y2="155" stroke="#85B7EB" stroke-width="1.5" marker-end="url(#da8)"/><line x1="140" y1="125" x2="62" y2="105" stroke="#AFA9EC" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#da8)"/><line x1="48" y1="83" x2="120" y2="149" stroke="#EF9F27" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#da8)"/><line x1="125" y1="147" x2="65" y2="180" stroke="#5DCAA5" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#da8)"/><rect x="88" y="28" width="104" height="20" rx="4" fill="#1D9E75" opacity="0.8"/><text x="140" y="40" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="9" fill="#fff">LAUNCH!</text><text x="140" y="18" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#CB9A00" font-weight="700">2 clean recycles then launch immediately</text></svg>',
+  9: '<svg viewBox="0 0 280 240" xmlns="http://www.w3.org/2000/svg"><defs><marker id="da9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#FAC775" stroke-width="1.5"/></marker></defs><rect width="280" height="240" fill="#2d7a3a"/><rect width="280" height="240" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.5" rx="4"/><rect x="84" y="2" width="112" height="68" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.35"/><rect x="108" y="2" width="64" height="36" fill="none" stroke="#fff" stroke-width="0.8" opacity="0.25"/><polygon points="0,68 0,58 10,63" fill="#FF8C00"/><circle cx="8" cy="63" r="12" fill="#26215C" stroke="#AFA9EC" stroke-width="2"/><text x="8" y="63" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="7" fill="#fff">CM</text><line x1="8" y1="51" x2="100" y2="44" stroke="#AFA9EC" stroke-width="1.5" marker-end="url(#da9)"/><circle cx="112" cy="42" r="13" fill="#501313" stroke="#F09595" stroke-width="2"/><text x="112" y="42" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="7" fill="#fff">ST</text><text x="112" y="30" text-anchor="middle" font-family="Arial,sans-serif" font-size="6" fill="#F09595">near post</text><circle cx="174" cy="26" r="13" fill="#412402" stroke="#EF9F27" stroke-width="2"/><text x="174" y="22" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">WML</text><text x="174" y="14" text-anchor="middle" font-family="Arial,sans-serif" font-size="6" fill="#EF9F27">back post</text><line x1="112" y1="29" x2="162" y2="26" stroke="#F09595" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#da9)"/><circle cx="220" cy="46" r="13" fill="#412402" stroke="#EF9F27" stroke-width="2"/><text x="220" y="42" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">WMR</text><circle cx="138" cy="122" r="13" fill="#083F19" stroke="#5DCAA5" stroke-width="1.5"/><text x="138" y="122" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="7" fill="#fff">CBL</text><circle cx="185" cy="112" r="13" fill="#083F19" stroke="#5DCAA5" stroke-width="1.5"/><text x="185" y="112" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="7" fill="#fff">CBR</text><text x="162" y="142" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#9FE1CB">zonal defence</text><circle cx="140" cy="228" r="14" fill="#0C447C" stroke="#85B7EB" stroke-width="2"/><text x="140" y="228" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="9" fill="#fff">GK</text><text x="140" y="210" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#CB9A00" font-weight="700">Numbered roles — own your assignment permanently</text></svg>',
+  10: '<svg viewBox="0 0 280 240" xmlns="http://www.w3.org/2000/svg"><defs><marker id="da10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#FAC775" stroke-width="1.5"/></marker></defs><rect width="280" height="240" fill="#2d7a3a"/><rect width="280" height="240" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.5" rx="4"/><rect x="0" y="0" width="140" height="240" fill="#1A7A4A" opacity="0.08"/><rect x="140" y="0" width="140" height="240" fill="#8B1A1A" opacity="0.08"/><text x="70" y="16" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="9" fill="#9FE1CB">WINNING 1-0</text><text x="70" y="28" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#9FE1CB" opacity="0.7">protect — 3-2-1</text><circle cx="70" cy="228" r="12" fill="#0C447C" stroke="#85B7EB" stroke-width="1.5"/><text x="70" y="228" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="7" fill="#fff">GK</text><circle cx="24" cy="188" r="11" fill="#083F19" stroke="#5DCAA5" stroke-width="1.5"/><text x="24" y="188" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">CB</text><circle cx="70" cy="182" r="11" fill="#083F19" stroke="#5DCAA5" stroke-width="2"/><text x="70" y="182" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">CB</text><circle cx="116" cy="188" r="11" fill="#083F19" stroke="#5DCAA5" stroke-width="1.5"/><text x="116" y="188" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">CB</text><circle cx="44" cy="138" r="11" fill="#26215C" stroke="#AFA9EC" stroke-width="1.5"/><text x="44" y="138" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">CM</text><circle cx="96" cy="138" r="11" fill="#26215C" stroke="#AFA9EC" stroke-width="1.5"/><text x="96" y="138" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">CM</text><circle cx="70" cy="90" r="11" fill="#501313" stroke="#F09595" stroke-width="1.5"/><text x="70" y="90" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">ST</text><text x="210" y="16" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="9" fill="#F09595">LOSING 1-0</text><text x="210" y="28" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#F09595" opacity="0.7">attack — 2-3-1 higher</text><circle cx="210" cy="228" r="12" fill="#0C447C" stroke="#85B7EB" stroke-width="1.5"/><text x="210" y="228" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="7" fill="#fff">GK</text><circle cx="170" cy="188" r="11" fill="#083F19" stroke="#5DCAA5" stroke-width="1.5"/><text x="170" y="188" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">CBL</text><circle cx="250" cy="188" r="11" fill="#083F19" stroke="#5DCAA5" stroke-width="1.5"/><text x="250" y="188" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">CBR</text><circle cx="210" cy="148" r="12" fill="#26215C" stroke="#AFA9EC" stroke-width="2"/><text x="210" y="148" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="8" fill="#fff">CM</text><circle cx="164" cy="100" r="11" fill="#412402" stroke="#EF9F27" stroke-width="1.5"/><text x="164" y="96" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">WML</text><circle cx="256" cy="100" r="11" fill="#412402" stroke="#EF9F27" stroke-width="1.5"/><text x="256" y="96" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">WMR</text><circle cx="210" cy="58" r="11" fill="#501313" stroke="#F09595" stroke-width="1.5"/><text x="210" y="58" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="7" fill="#fff">ST</text><line x1="210" y1="47" x2="210" y2="34" stroke="#F09595" stroke-width="1.5" marker-end="url(#da10)"/><line x1="164" y1="89" x2="186" y2="48" stroke="#EF9F27" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#da10)"/><line x1="256" y1="89" x2="234" y2="48" stroke="#EF9F27" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#da10)"/></svg>',
+  11: '<svg viewBox="0 0 280 240" xmlns="http://www.w3.org/2000/svg"><defs><marker id="da11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#FAC775" stroke-width="1.5"/></marker></defs><rect width="280" height="240" fill="#2d7a3a"/><rect width="280" height="240" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.5" rx="4"/><line x1="0" y1="120" x2="280" y2="120" stroke="#fff" stroke-width="1" opacity="0.4"/><circle cx="140" cy="120" r="38" fill="none" stroke="#fff" stroke-width="1" opacity="0.35"/><rect x="84" y="2" width="112" height="52" fill="none" stroke="#fff" stroke-width="1" opacity="0.25"/><rect x="84" y="186" width="112" height="52" fill="none" stroke="#fff" stroke-width="1" opacity="0.25"/><circle cx="140" cy="228" r="14" fill="#0C447C" stroke="#85B7EB" stroke-width="2"/><text x="140" y="228" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="8" fill="#fff">GK</text><circle cx="54" cy="184" r="13" fill="#083F19" stroke="#5DCAA5" stroke-width="2"/><text x="54" y="184" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="7" fill="#fff">CBL</text><circle cx="226" cy="184" r="13" fill="#083F19" stroke="#5DCAA5" stroke-width="2"/><text x="226" y="184" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="7" fill="#fff">CBR</text><circle cx="140" cy="152" r="15" fill="#26215C" stroke="#AFA9EC" stroke-width="2.5"/><text x="140" y="152" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="9" fill="#fff">CM</text><circle cx="54" cy="116" r="13" fill="#412402" stroke="#EF9F27" stroke-width="2"/><text x="54" y="112" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">WML</text><circle cx="226" cy="116" r="13" fill="#412402" stroke="#EF9F27" stroke-width="2"/><text x="226" y="112" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="6" fill="#fff">WMR</text><circle cx="140" cy="82" r="13" fill="#501313" stroke="#F09595" stroke-width="2"/><text x="140" y="82" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-size="9" fill="#fff">ST</text><circle cx="140" cy="36" r="12" fill="#A32D2D" stroke="#F09595" stroke-width="1.5"/><text x="140" y="36" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="5.5" fill="#fff">OPP GK</text><circle cx="74" cy="54" r="11" fill="#A32D2D" stroke="#F09595" stroke-width="1.5" opacity="0.8"/><circle cx="206" cy="54" r="11" fill="#A32D2D" stroke="#F09595" stroke-width="1.5" opacity="0.8"/><circle cx="74" cy="158" r="11" fill="#A32D2D" stroke="#F09595" stroke-width="1.5" opacity="0.8"/><circle cx="206" cy="158" r="11" fill="#A32D2D" stroke="#F09595" stroke-width="1.5" opacity="0.8"/><circle cx="140" cy="172" r="11" fill="#A32D2D" stroke="#F09595" stroke-width="1.5" opacity="0.8"/><rect x="80" y="100" width="120" height="22" rx="5" fill="#CB9A00"/><text x="140" y="111" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="9" fill="#0D1B2A">SCENARIO ANNOUNCED</text><text x="140" y="200" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#CB9A00">Train exactly how you play. No warm-ups.</text></svg>',
+};
+
+/* DRILLS DATA */
+var drills=[
+  {name:'Positional Rondo 5v2 — Consequence',cat:'Possession / Shape',dur:'25 min',players:'7',phase:'All phases',rule:'No safe pass. Every touch must move the team forward or create a lane.',
+   steps:['5 players in strict positional zones. 2 pressers work at FULL intensity — no jogging.','1-touch only for CM and CBs. WMs and ST get 2 touches max. No exceptions.','Lose ball OR make a sideways pass that goes nowhere: swap with presser AND do 5 squat jumps.','After 8 minutes: pressers work in 30-second bursts at sprint intensity.','Coaching cue: "See it before you get it." Scan before you receive.']},
+  {name:'GK Distribution Under Live Press',cat:'Build-Up Under Pressure',dur:'25 min',players:'7',phase:'Phase 1-2',rule:'GK is an outfield player wearing gloves. Treat them as a midfielder.',
+   steps:['Full half-pitch. Normal 2-3-1 shape. Add 2 pressers who close in 3 seconds.','GK must distribute under live pressure — no freeze-frame. Decision before the ball arrives.','If GK goes long: opposition gets the ball AND a free shot on goal. Non-negotiable.','Rotate which 2 players press every 5 minutes. Everyone experiences the pressure.','Progress: after 15 mins add a 3rd presser. GK must find the free man faster.']},
+  {name:'High-Speed Triangle Combinations',cat:'Technical Precision',dur:'25 min',players:'9',phase:'Phase 1-2',rule:'If the combination takes more than 4 seconds — it is too slow. Reset.',
+   steps:['3 triangles of 3. All 1-touch. No exceptions for experienced players.','Add a shot at the end of every triangle sequence — must finish with a finish.','Competition: which triangle completes 10 clean sequences first? Losers do shuttle runs.','After 10 mins: collapse into one 9-player rondo with 2 pressers. Use triangle patterns inside.','Coaching cue: weight of pass is everything. Heavy pass kills the next touch.']},
+  {name:'Zone Invasion — No Second Chances',cat:'Tactical / Competitive',dur:'25 min',players:'14',phase:'Phase 2-3',rule:'3 passes in the final third. Ball recycled = pass sequence wiped. Start count again.',
+   steps:['7v7. Final third zone marked. Pass count resets if ball leaves the zone.','Opposition can only defend inside their own half — forces build-up decision making.','Add rule at 10 mins: one WM must be in the box before the shot.','Final 5 mins: golden goal — first team to score with all 6 outfield in correct zones wins.','Penalty for illegal shot: opponent penalty kick.']},
+  {name:'Switch and Attack — Match Speed',cat:'Attacking Patterns',dur:'25 min',players:'10',phase:'Phase 2-4',rule:'The switch must be completed in under 4 seconds. If it takes longer, the space is gone.',
+   steps:['Full match speed from rep 1. No walk-through — experienced players do not need it.','CB must switch to CM in ONE touch. CM plays to far WM in ONE touch.','Any 2-touch pass in the CB-CM-WM sequence: restart from beginning. No exceptions.','Add live defenders after 8 mins — 1 defender can intercept anywhere in the switch.','Scoring: 2 points if switch leads to a shot. 3 points if switch leads to a goal.']},
+  {name:'Shape After Loss — Competitive',cat:'Transition / Defence',dur:'25 min',players:'14',phase:'Phase 2-4',rule:'You have 5 seconds to get back in shape. Not 10. Not 8. Five.',
+   steps:['7v7. Coach has a stopwatch. After every turnover: 5 seconds to reach your zone or team concedes a point.','Team in wrong shape when opposition scores: goal counts DOUBLE.','At 15 mins: introduce the 3-2-1 defensive transition — when losing, automatically shift.','Add rule: CM must be the last to arrive in defence — they were attacking, they sprint back.','Competition: first team to 5 shape points wins. Losers run the perimeter.']},
+  {name:'Press on Trigger — Full Intelligence',cat:'Collective Pressing',dur:'25 min',players:'14',phase:'Phase 2-4',rule:'Press is a trap, not a chase. Set the trap. Let them walk into it.',
+   steps:['7v7. CM designated as press commander — nothing moves without their signal.','4 triggers: (1) GK has ball, (2) CB turns back, (3) poor first touch, (4) their CM receives back to goal.','Pressing team must form a box around ball carrier within 3 seconds of trigger.','If opposition plays through the press: pressing team concedes 2 points.','After 12 mins: introduce press fake — CM feints press, draws opposition forward, plays over the top.']},
+  {name:'ST Hold, Spin and Finish',cat:'Attacking Intelligence',dur:'25 min',players:'8',phase:'Phase 2-4',rule:'The hold is the skill. Any experienced striker can run. Only the best can hold and release.',
+   steps:['Add a physical defender who actually competes — no shadow defending.','ST receives, holds for minimum 2 seconds, then chooses: spin left, spin right, or lay off.','Decision must be correct: if WM is on the left — spin left. If blocked — lay off. Wrong decision = restart.','Add a second defender after 10 mins. ST now 1v2. Must still hold and release correctly.','Final 5 mins: ST receives with back to goal, must turn and shoot within 3 seconds.']},
+  {name:'Recycle and Launch',cat:'Build-Up Intelligence',dur:'25 min',players:'10',phase:'Phase 1-4',rule:'Recycle is not retreat. It is reloading the attack from a better angle.',
+   steps:['5v3 build-up. After 2 clean recycles the attacking team gets to launch forward at full speed.','The launch must happen within 2 seconds of the 2nd recycle — forces immediate transition.','Progression: add a 4th presser after 10 mins. Ball must move faster.','Each successful launch that results in a shot = 2 points. Failed launch = 0. Clean recycle = 1 point.','Coaching cue: the opposition relaxes when you recycle. That is when you hurt them.']},
+  {name:'Set Piece Precision Drill',cat:'Dead Ball — Tournament Grade',dur:'25 min',players:'14',phase:'Phase 2-4',rule:'Every player knows their exact position, run, and timing. No improvising.',
+   steps:['Coach assigns every player a specific number (1-7) for each set piece routine. They own it permanently.','Corner A: Player 3 blocks, Player 5 peels, Player 7 arrives late far post. Drill until eyes-closed perfect.','Corner B: Dummy run from Player 3, Player 6 attacks near post aggressively. 10 reps minimum.','Free kick wall routine: Wall of 3, Player 5 bends over wall, Player 4 runs channel for cutback. 10 reps.','Live test: defending team runs their own set piece routine vs attacking team. Both compete.']},
+  {name:'Live Game Management',cat:'Tournament Simulation',dur:'25 min',players:'14',phase:'Phase 3-4',rule:'The scoreboard changes everything. Train how you play.',
+   steps:['Coach sets a scoreline BEFORE the session starts. Players do not know what it will be.','Session A: "You are 1-0 DOWN with 12 mins left." Go. No setup time. Immediate adaptation.','Session B: "You are 1-0 UP with 8 mins left." Protect it. Shift to 3-2-1 immediately.','Session C: "It is 0-0 and the next goal wins the tournament." 10 mins of sudden death.','Coaching cue: experienced players panic under scoreline pressure the same as beginners. Remove the panic through repetition.']},
+  {name:'Tournament Simulation 7v7',cat:'Full Match — Tournament Grade',dur:'10+10 min',players:'14',phase:'Phase 3-4',rule:'Train exactly as you play. The scrimmage IS the tournament.',
+   steps:['No warm-up lap. Start cold — because tournaments do not give you warm-ups.','Coach announces the scenario before kick-off: scoreline, time remaining, which team is pressing.','Half-time: 5 minutes. Coach gives ONE instruction only. Not a team talk. One thing.','Second half: opposite team gets the scenario advantage. Forces both sides to adapt.','After session: what was the one moment that decided the scrimmage? Name it. Own it.']}
+];
+
+var currentDrill=0;
+var drillNav=document.getElementById('drill-nav');
+for(var i=0;i<drills.length;i++){
+  (function(idx){
+    var b=document.createElement('button');
+    b.className='d-btn'+(idx===0?' active':'');
+    b.textContent='D'+(idx+1);
+    b.title=drills[idx].name;
+    b.onclick=function(){showDrill(idx);};
+    drillNav.appendChild(b);
+  })(i);
+}
+
+function showDrill(i){
+  currentDrill=i;
+  var d=drills[i];
+  var dbtns=document.querySelectorAll('.d-btn');
+  for(var k=0;k<dbtns.length;k++) dbtns[k].classList.toggle('active',k===i);
+  document.getElementById('drill-counter').textContent='Drill '+(i+1)+' of '+drills.length;
+  var steps='';
+  for(var j=0;j<d.steps.length;j++){
+    steps+='<div class="step-row"><div class="step-num">'+(j+1)+'</div><div class="step-txt">'+d.steps[j]+'</div></div>';
+  }
+  var pitchHtml = drillSVGs[i] ? '<div class="drill-pitch" style="background:#1a5c28">'+drillSVGs[i]+'</div>' : '';
+  var infoStyle = drillSVGs[i] ? '' : ' style="grid-column:1/-1"';
+  document.getElementById('drill-panel').innerHTML=
+    '<div class="drill-top">'+pitchHtml+'<div class="drill-info"'+infoStyle+'><div class="drill-name">'+d.name+'</div>'+steps+'</div></div>'+
+    '<div class="drill-meta-bar"><div class="meta-item"><div class="meta-lbl">Category</div><div class="meta-v" style="font-size:11px">'+d.cat+'</div></div><div class="meta-item"><div class="meta-lbl">Duration</div><div class="meta-v">'+d.dur+'</div></div><div class="meta-item"><div class="meta-lbl">Players</div><div class="meta-v">'+d.players+'</div></div><div class="meta-item"><div class="meta-lbl">Phase</div><div class="meta-v" style="font-size:11px">'+d.phase+'</div></div></div>'+
+    '<div class="drill-rule-bar">"'+d.rule+'"</div>';
+}
+function nextDrill(){showDrill((currentDrill+1)%drills.length);}
+function prevDrill(){showDrill((currentDrill-1+drills.length)%drills.length);}
+showDrill(0);
+
+/* SESSION MAP */
+var phases=[
+  {num:1,name:'Phase 1 — Positional Identity',col:'#185FA5',bg:'rgba(24,95,165,0.12)',note:'Weeks 1-6 · Learn zones, triangles, GK build-up. Shape is everything.',
+   weeks:[
+    {wk:1,date:'Apr 20',focus:'Zone ownership',int:'Low',intC:'#185FA5',dA:'D2',dAm:25,dB:'D1',dBm:25,sA:'Establish GK build-up before adding rondo pressure',sB:'Apply zone awareness under light pressure',sc:'Shape-only. Coach freezes zones. No score kept.'},
+    {wk:2,date:'Apr 27',focus:'Zone + triangles',int:'Low',intC:'#185FA5',dA:'D1',dAm:25,dB:'D3',dBm:25,sA:'Rondo — reinforce zone discipline with consequence rule',sB:'Triangles — build the passing habit in structured groups',sc:'Call your zone name before receiving.'},
+    {wk:3,date:'May 4',focus:'Triangles + build-up',int:'Low',intC:'#185FA5',dA:'D3',dAm:25,dB:'D2',dBm:25,sA:'Walk pace then 75%. Every player calls name before receiving.',sB:'GK build-up full sequence — add light shadow pressure',sc:'GK must start every attack. Long ball = full restart from GK.'},
+    {wk:4,date:'May 11',focus:'Build-up + recycle',int:'Low-Med',intC:'#1A7A4A',dA:'D2',dAm:25,dB:'D9',dBm:25,sA:'Reduce coaching cues. Players know the sequence automatically.',sB:'Introduce the reset — blocked = recycle to GK. No panic.',sc:'3 clean recycles = bonus point. Reward patience.'},
+    {wk:5,date:'May 18',focus:'Switching play',int:'Low-Med',intC:'#1A7A4A',dA:'D1',dAm:25,dB:'D5',dBm:25,sA:'Increase presser intensity. 1-touch only.',sB:'Switch and Attack — walk pace. Pattern must be clean.',sc:'Bonus point for switch-and-attack before scoring.'},
+    {wk:6,date:'May 25',focus:'Phase 1 Review',int:'Medium',intC:'#CC5500',dA:'D6',dAm:20,dB:'D12',dBm:30,sA:'Shape After Loss — 5 freezes. Points docked for wrong zones.',sB:'Full 7v7 review — freeze-frame coaching.',sc:'Phase 1 review match. Shape non-negotiable.'}]},
+  {num:2,name:'Phase 2 — Structure & Patterns',col:'#1A7A4A',bg:'rgba(26,122,74,0.12)',note:'Weeks 7-13 · Patterns get competitive. Consequences introduced.',
+   weeks:[
+    {wk:7,date:'Jun 1',focus:'Combination play',int:'Medium',intC:'#CC5500',dA:'D3',dAm:25,dB:'D5',dBm:25,sA:'Add defender to each triangle. Hold pattern under pressure.',sB:'Switch and Attack at 75% pace. Far side stays wide.',sc:'Bonus point for switch pattern before shooting.'},
+    {wk:8,date:'Jun 8',focus:'ST link + late runs',int:'High',intC:'#8B1A1A',dA:'D5',dAm:25,dB:'D8',dBm:25,sA:'Switch and Attack at match pace. Execute or full restart.',sB:'ST Hold — CM-ST-WM late run. Swap roles every 5 reps.',sc:'ST hold + late WM run combo before any goal.'},
+    {wk:9,date:'Jun 15',focus:'Patience + recycling',int:'Medium',intC:'#CC5500',dA:'D9',dAm:25,dB:'D4',dBm:25,sA:'Recycle — increase presser aggression. 3 clean = 1 point.',sB:'Zone Invasion — 3 passes in final third. Strictly enforced.',sc:'Zone invasion rules active. Patience wins points.'},
+    {wk:10,date:'Jun 22',focus:'Press discipline',int:'High',intC:'#8B1A1A',dA:'D7',dAm:25,dB:'D6',dBm:25,sA:'Press on Trigger — 3 triggers. CM calls. No random pressing.',sB:'Shape After Loss — walk back to shape after every turnover.',sc:'Random press = free point to opponent.'},
+    {wk:11,date:'Jun 29',focus:'Press + shape',int:'High',intC:'#8B1A1A',dA:'D1',dAm:25,dB:'D7',dBm:25,sA:'Rondo — high intensity. 1-touch only. Pressers go hard.',sB:'Press Trigger — press then recover shape immediately.',sc:'Team that holds shape longest under press wins.'},
+    {wk:12,date:'Jul 6',focus:'Speed of play',int:'High',intC:'#8B1A1A',dA:'D9',dAm:25,dB:'D5',dBm:25,sA:'Recycle — timed. 8 seconds to recycle cleanly or turnover.',sB:'Switch and Attack — full speed. Execute or restart.',sc:'Ball must cross centre line before shooting.'},
+    {wk:13,date:'Jul 13',focus:'Phase 2 Review',int:'High',intC:'#8B1A1A',dA:'D6',dAm:20,dB:'D12',dBm:30,sA:'Shape After Loss — 10 freezes. Team shape score kept.',sB:'Full 7v7 Phase 2 review — one freeze per 5 mins.',sc:'Full match intensity. Shape non-negotiable.'}]},
+  {num:3,name:'Phase 3 — Match Intelligence',col:'#CC5500',bg:'rgba(204,85,0,0.12)',note:'Weeks 14-21 · Tournament-level intensity. Set pieces sharp.',
+   weeks:[
+    {wk:14,date:'Jul 20',focus:'Final third intel',int:'High',intC:'#8B1A1A',dA:'D4',dAm:25,dB:'D8',dBm:25,sA:'Zone Invasion — max intensity. Build properly or lose it.',sB:'ST Hold and Release — match pace. No walk-through.',sc:'3 passes in final third + ST must touch before shoot.'},
+    {wk:15,date:'Jul 27',focus:'Attacking set pieces',int:'High',intC:'#8B1A1A',dA:'D5',dAm:25,dB:'D10',dBm:25,sA:'Switch and Attack — 2 touches max. Fast and clean.',sB:'Set Piece — Corner A + Corner B. 5 perfect reps each.',sc:'Set pieces from corners only. Practice live.'},
+    {wk:16,date:'Aug 3',focus:'Press + set pieces',int:'PEAK',intC:'#CB9A00',dA:'D7',dAm:25,dB:'D10',dBm:25,sA:'Press Trigger — CM controls team tempo. Hardest version.',sB:'Set Piece — free kick routines. Wall + runner. 5 perfect reps.',sc:'Free kick set pieces used in live scrimmage.'},
+    {wk:17,date:'Aug 10',focus:'Game management',int:'High',intC:'#8B1A1A',dA:'D10',dAm:25,dB:'D11',dBm:25,sA:'All 5 set piece routines. Attack AND defend. 3 reps each.',sB:'Game Management Scenario A — winning 1-0, 10 mins left.',sc:'Protect 1-goal lead. Shift to 3-2-1 on coach signal.'},
+    {wk:18,date:'Aug 17',focus:'In-game adaptation',int:'PEAK',intC:'#CB9A00',dA:'D11',dAm:25,dB:'D9',dBm:25,sA:'Game Management Scenario B — losing 1-0. Push higher.',sB:'Recycle — simulate trailing scenario. Urgency without panic.',sc:'Coach sets scenario mid-scrimmage. Team adapts.'},
+    {wk:19,date:'Aug 24',focus:'Player-led football',int:'PEAK',intC:'#CB9A00',dA:'D6',dAm:25,dB:'D4',dBm:25,sA:'Shape After Loss — hardest version. 15-second reset rule.',sB:'Zone Invasion — no coaching cues. Players call patterns.',sc:'No coach calls. Players self-manage shape and press.'},
+    {wk:20,date:'Aug 31',focus:'Full match sim',int:'PEAK',intC:'#CB9A00',dA:'D8',dAm:25,dB:'D7',dBm:25,sA:'ST Hold — WM must arrive before ST releases. Timing strict.',sB:'Press Trigger — all 4 triggers. CM commands everything.',sc:'Full match intelligence. No coach freezes.'},
+    {wk:21,date:'Sep 7',focus:'Phase 3 Review',int:'PEAK',intC:'#CB9A00',dA:'D11',dAm:20,dB:'D12',dBm:30,sA:'Game Management — both scenarios back to back.',sB:'Full 7v7 Phase 3 review — match pace, no mercy.',sc:'Tournament atmosphere. Keep score and react.'}]},
+  {num:4,name:'Phase 4 — Championship Prep',col:'#8B1A1A',bg:'rgba(139,26,26,0.12)',note:'Weeks 22-24 · Sharpen then taper. Arrive fresh. Quality beats quantity.',
+   weeks:[
+    {wk:22,date:'Sep 14',focus:'Sharpening',int:'High',intC:'#8B1A1A',dA:'D5',dAm:20,dB:'D10',dBm:20,sA:'Switch and Attack — 20 min only. Sharp reps. Stop if quality drops.',sB:'Set Pieces — all 5 routines. Perfect execution.',sc:'Set pieces active. Count clean executions.'},
+    {wk:23,date:'Sep 21',focus:'Taper — light',int:'Low-Med',intC:'#1A7A4A',dA:'D3',dAm:20,dB:'D2',dBm:20,sA:'Triangles — light, no contact. 20 min. Calm and sharp.',sB:'GK Build-Up — 20 min, walk pace. Remind body of the system.',sc:'Light 7v7. No tackling. Protect legs for tournament.'},
+    {wk:24,date:'Wk 24',focus:'TOURNAMENT',int:'PEAK',intC:'#CB9A00',tournament:true}]}
+];
+
+var dnMap={D1:'Rondo 5v2',D2:'GK Distribution',D3:'Triangles',D4:'Zone Invasion',D5:'Switch & Attack',D6:'Shape After Loss',D7:'Press Trigger',D8:'ST Hold & Finish',D9:'Recycle & Launch',D10:'Set Piece',D11:'Game Management',D12:'Tournament 7v7'};
+var dcMap={D1:'#185FA5',D2:'#185FA5',D3:'#1A7A4A',D4:'#1A7A4A',D5:'#CC5500',D6:'#CC5500',D7:'#CC5500',D8:'#8B1A1A',D9:'#8B1A1A',D10:'#26215C',D11:'#26215C',D12:'#CB9A00'};
+
+var smContainer=document.getElementById('sm-container');
+for(var pi=0;pi<phases.length;pi++){
+  var ph=phases[pi];
+  var tableRows='';
+  for(var wi=0;wi<ph.weeks.length;wi++){
+    var w=ph.weeks[wi];
+    if(w.tournament){
+      tableRows+='<tr style="background:rgba(203,154,0,0.08)"><td class="wk-num" style="color:'+ph.col+'">'+w.wk+'</td><td style="color:rgba(255,255,255,0.4)">'+w.date+'</td><td colspan="4" style="color:var(--gold);font-weight:700">🏆 Season Championship</td></tr>';
+      continue;
+    }
+    var dAc=dcMap[w.dA]||'#888';
+    var dBc=dcMap[w.dB]||'#888';
+    var bg=wi%2===0?'rgba(0,0,0,0.1)':'';
+    tableRows+='<tr style="background:'+bg+'">'+
+      '<td class="wk-num" style="color:'+ph.col+'">'+w.wk+'</td>'+
+      '<td style="color:rgba(255,255,255,0.4);white-space:nowrap">'+w.date+'</td>'+
+      '<td><strong style="font-size:11px">'+w.focus+'</strong><br><span class="int-badge" style="background:'+w.intC+'22;color:'+w.intC+';border:1px solid '+w.intC+'44">'+w.int+'</span></td>'+
+      '<td><span class="d-badge" style="background:'+dAc+'30;color:'+dAc+';border:1px solid '+dAc+'55">'+w.dA+' · '+w.dAm+' min</span><br><span style="font-size:10px;color:rgba(255,255,255,0.55)">'+(dnMap[w.dA]||w.dA)+'</span><br><span style="font-size:10px;color:rgba(255,255,255,0.38)">'+w.sA+'</span></td>'+
+      '<td><span class="d-badge" style="background:'+dBc+'30;color:'+dBc+';border:1px solid '+dBc+'55">'+w.dB+' · '+w.dBm+' min</span><br><span style="font-size:10px;color:rgba(255,255,255,0.55)">'+(dnMap[w.dB]||w.dB)+'</span><br><span style="font-size:10px;color:rgba(255,255,255,0.38)">'+w.sB+'</span></td>'+
+      '<td><div style="font-size:11px;font-weight:600;margin-bottom:2px">10+5+10 min</div><div style="font-size:10px;color:rgba(255,255,255,0.45)">'+w.sc+'</div></td>'+
+      '</tr>';
+  }
+  smContainer.innerHTML+=
+    '<div class="cal-phase-bar" style="border-color:'+ph.col+';background:'+ph.bg+';color:'+ph.col+'">Phase '+ph.num+': '+ph.name+' <span style="font-weight:400;color:rgba(255,255,255,0.4);font-size:11px;margin-left:8px">'+ph.note+'</span></div>'+
+    '<div style="overflow-x:auto;margin-bottom:18px"><table class="sm-table"><thead><tr><th style="width:36px">Wk</th><th style="width:60px">Date</th><th style="width:120px">Focus / Intensity</th><th>Drill A</th><th>Drill B</th><th>Scrimmage Focus</th></tr></thead><tbody>'+tableRows+'</tbody></table></div>';
+}
+
+/* CALENDAR */
+var calContainer=document.getElementById('cal-container');
+for(var pi=0;pi<phases.length;pi++){
+  var ph=phases[pi];
+  var rows='';
+  for(var wi=0;wi<ph.weeks.length;wi++){
+    var w=ph.weeks[wi];
+    if(w.tournament){
+      rows+='<tr class="tourn-row"><td class="wk-num">'+w.wk+'</td><td>'+w.date+'</td><td colspan="3">🏆 Season Championship</td></tr>';
+      continue;
+    }
+    var bg2=wi%2===0?'rgba(0,0,0,0.1)':'';
+    rows+='<tr style="background:'+bg2+'"><td class="wk-num" style="color:'+ph.col+'">'+w.wk+'</td><td style="color:rgba(255,255,255,0.4);white-space:nowrap">'+w.date+'</td><td><strong>'+w.focus+'</strong></td><td style="color:rgba(255,255,255,0.7)">'+w.dA+' + '+w.dB+'</td><td style="color:rgba(255,255,255,0.45);font-style:italic">'+w.sc+'</td></tr>';
+  }
+  calContainer.innerHTML+=
+    '<div class="cal-phase-bar" style="border-color:'+ph.col+';background:'+ph.bg+';color:'+ph.col+'">Phase '+ph.num+': '+ph.name+'</div>'+
+    '<table class="cal-table"><thead><tr><th style="width:36px">Wk</th><th style="width:65px">Date</th><th>Focus</th><th style="width:120px">Drills</th><th>Scrimmage Focus</th></tr></thead><tbody>'+rows+'</tbody></table>';
+}
+
+/* ZONE MAP */
+var zoneData={
+  gk:{zones:['zf-gk'],texts:['zt-gk'],card:'zc-gk',col:'#85B7EB'},
+  cb:{zones:['zf-cbl','zf-cbr'],texts:['zt-cb'],card:'zc-cb',col:'#5DCAA5'},
+  cm:{zones:['zf-cm'],texts:['zt-cm'],card:'zc-cm',col:'#AFA9EC'},
+  wm:{zones:['zf-wml','zf-wmr'],texts:['zt-wml','zt-wmr'],card:'zc-wm',col:'#EF9F27'},
+  st:{zones:['zf-st'],texts:['zt-st'],card:'zc-st',col:'#F09595'},
+  all:{zones:['zf-gk','zf-cbl','zf-cbr','zf-cm','zf-wml','zf-wmr','zf-st'],texts:['zt-gk','zt-cb','zt-cm','zt-wml','zt-wmr','zt-st'],card:'zc-all',col:'#CB9A00'}
+};
+var allZones=['zf-gk','zf-cbl','zf-cbr','zf-cm','zf-wml','zf-wmr','zf-st'];
+var allTexts=['zt-gk','zt-cb','zt-cm','zt-wml','zt-wmr','zt-st'];
+var allCards=['zc-gk','zc-cb','zc-cm','zc-wm','zc-st','zc-all'];
+
+function activateZone(key){
+  for(var i=0;i<allZones.length;i++){var el=document.getElementById(allZones[i]);if(el)el.setAttribute('opacity','0');}
+  for(var i=0;i<allTexts.length;i++){var el=document.getElementById(allTexts[i]);if(el)el.setAttribute('opacity','0');}
+  for(var i=0;i<allCards.length;i++){var el=document.getElementById(allCards[i]);if(el){el.style.borderColor='transparent';}}
+  var z=zoneData[key];if(!z)return;
+  var op=(key==='all')?0.32:0.45;
+  for(var i=0;i<z.zones.length;i++){var el=document.getElementById(z.zones[i]);if(el)el.setAttribute('opacity',op);}
+  for(var i=0;i<z.texts.length;i++){var el=document.getElementById(z.texts[i]);if(el)el.setAttribute('opacity','1');}
+  var card=document.getElementById(z.card);if(card)card.style.borderColor=z.col;
+}
+
+var zoneCards=[
+  {id:'zc-gk',key:'gk',col:'#0C447C',str:'#85B7EB',name:'Goalkeeper',abbr:'GK',desc:'Entire defensive third. First attacker. Short pass to CB always. Sweeper off line.',limit:'Never hoof long · Never hide'},
+  {id:'zc-cb',key:'cb',col:'#083F19',str:'#5DCAA5',name:'Center Backs x2',abbr:'CB',desc:'Wide defensive channels. Stay apart. One always holds. First pass: CM.',limit:'Never both advance · Never both narrow'},
+  {id:'zc-cm',key:'cm',col:'#26215C',str:'#AFA9EC',name:'Central Midfielder',abbr:'CM',desc:'Central pivot box. Every attack flows through here. Calls the press.',limit:'NEVER crosses halfway · This gap caused the 5-0'},
+  {id:'zc-wm',key:'wm',col:'#412402',str:'#EF9F27',name:'Wide Mids x2',abbr:'WM',desc:'Left & right half-spaces. Ball near: support. Ball far: hold wide. Arrive LATE.',limit:'Never both go central · WML inside = WMR holds wide'},
+  {id:'zc-st',key:'st',col:'#501313',str:'#F09595',name:'Striker',abbr:'ST',desc:'Central attack zone. Drops deep, holds, links play for WM late runs.',limit:'No power shots · Find the extra pass · Press their GK'},
+  {id:'zc-all',key:'all',col:'rgba(0,0,0,0.2)',str:'#CB9A00',name:'Show All Zones',abbr:'ALL',desc:'Full pitch with all 5 zones visible simultaneously.',limit:'The entire pitch is covered when every player holds position'}
+];
+var zoneCardsEl=document.getElementById('zone-cards');
+for(var i=0;i<zoneCards.length;i++){
+  (function(zc){
+    var div=document.createElement('div');
+    div.className='zone-card';
+    div.id=zc.id;
+    div.style.background='rgba('+parseInt(zc.str.slice(1,3),16)+','+parseInt(zc.str.slice(3,5),16)+','+parseInt(zc.str.slice(5,7),16)+',0.08)';
+    div.innerHTML='<div class="zone-head" style="background:rgba(0,0,0,0.2)"><div class="zone-dot" style="background:'+zc.str+'"></div><div class="zone-name" style="color:'+zc.str+'">'+zc.name+'</div><div class="zone-abbr" style="color:'+zc.str+'">'+zc.abbr+'</div></div><div class="zone-body">'+zc.desc+'<div class="zone-limit">🚫 '+zc.limit+'</div></div>';
+    div.onclick=function(){activateZone(zc.key);};
+    div.ontouchend=function(e){e.preventDefault();activateZone(zc.key);};
+    zoneCardsEl.appendChild(div);
+  })(zoneCards[i]);
+}
+activateZone('all');
+
+/* COMPARE TABLE */
+var cmpRows=[
+  ['Final Result','Competitive / Controlling WIN','#5DCAA5','0-5 Loss','#F09595'],
+  ['Tempo Control','High — dictated the pace','#5DCAA5','Moderate — had ball but lost transitions','#EF9F27'],
+  ['Offensive Style','Direct & Vertical','#5DCAA5','Patient & Positional (too slow vs fast counter)','#F09595'],
+  ['Defensive Shape','Aggressive High Press — worked','#5DCAA5','High Block — vulnerable to counter','#F09595'],
+  ['Transition Speed','Fast — roko / press press calls','#5DCAA5','Slow — recovery runs faded after 2nd goal','#F09595'],
+  ['Communication','High — vocal throughout','#5DCAA5','Dropped off after 2nd goal','#F09595'],
+  ['Primary Problem','Finishing efficiency','#EF9F27','Defensive transition & Rest Defence','#F09595'],
+  ['Shape Under Pressure','Held shape — stayed compact','#5DCAA5','Stretched — individuals tried to do too much','#F09595'],
+  ['CM Discipline','Stayed closer to pivot','#EF9F27','Left pivot zone — created the gap','#F09595']
+];
+var tbody=document.getElementById('cmp-tbody');
+for(var i=0;i<cmpRows.length;i++){
+  var r=cmpRows[i];
+  var bg=i%2===0?'rgba(0,0,0,0.12)':'rgba(0,0,0,0.04)';
+  tbody.innerHTML+='<tr style="background:'+bg+'"><td style="font-weight:700;color:rgba(255,255,255,0.8)">'+r[0]+'</td><td style="color:'+r[2]+';text-align:center">'+r[1]+'</td><td style="color:'+r[4]+';text-align:center">'+r[3]+'</td></tr>';
+}
+</script>
+</body>
+</html>
